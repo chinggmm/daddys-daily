@@ -1,2 +1,4 @@
-// Fill from Supabase project Connect / API Keys; NEVER use a secret or service_role key.
-window.DADDY_BACKEND = {url: '', key: ''};
+window.DADDY_BACKEND = {
+  url: 'https://tuyjynmmdgaiuhqmbgoz.supabase.co',
+  key: 'sb_publishable_Xjs3OrhLRAoLczY2fx4dkA_VZyJkorR'
+};
