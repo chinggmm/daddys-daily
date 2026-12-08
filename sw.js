@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'daddy-offline-20261208-garden-safe-v17';
+const CACHE = 'daddy-offline-20261208-garden-safe-v18';
 const ASSETS = ['/config.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png'];
 const HOME = '/';
 // Reconstruct cached navigation responses so redirected responses are never
@@ -18,7 +18,6 @@ self.addEventListener('install', e => e.waitUntil((async () => {
     if (!r.ok || (/\.js$/.test(path) && !/(javascript|ecmascript)/i.test(r.headers.get('content-type') || ''))) throw new Error('Missing asset '+path);
     await c.put(path,r);
   }
-  for(const path of ['/garden.js','/garden.css']) { try {const r=await fetch(path+'?v=17',{cache:'reload'});if(r.ok && !/text\/html/i.test(r.headers.get('content-type')||''))await c.put(path,r);}catch(e){} }
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
