@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'daddy-offline-20261208-garden-admin-v20';
-const ASSETS = ['/config.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png'];
+const CACHE = 'daddy-offline-20261208-world-v21';
+const ASSETS = ['/config.js','/world-v21.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png'];
 const HOME = '/';
 // Reconstruct cached navigation responses so redirected responses are never
 // returned to a navigation whose redirect mode is manual.
