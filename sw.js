@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'daddy-offline-20261208-world-v23';
+const CACHE = 'daddy-offline-20261209-home-v55b';
 const ASSETS = ['/config.js','/world-v22.js','/world-v23.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png'];
 const HOME = '/';
 // Reconstruct cached navigation responses so redirected responses are never
