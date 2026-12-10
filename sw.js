@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'daddy-offline-20261210-v68-1-csp-fix';
-const ASSETS = ['/config.js','/world-v22.js','/world-v23.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png','/kitchen.webp','/flowers.webp','/pond.webp','/map-color.webp','/gym.webp','/pose-sit.webp','/pose-cook.webp','/pose-lift.webp','/pose-helper.webp','/pose-water.webp','/pose-kid-sit.webp'];
+const CACHE = 'daddy-offline-20261210-v69.2-kitchen';
+const ASSETS = ['/config.js','/world-v22.js','/world-v23.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png','/kitchen-v692.webp','/flowers.webp','/pond.webp','/map-color.webp','/gym.webp','/pose-sit.webp','/pose-cook.webp','/pose-lift.webp','/pose-helper.webp','/pose-water.webp','/pose-kid-sit.webp'];
 const HOME = '/';
 // Reconstruct cached navigation responses so redirected responses are never
 // returned to a navigation whose redirect mode is manual.
