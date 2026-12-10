@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'daddy-offline-20261210-home-v63-visit-sleep';
-const ASSETS = ['/config.js','/world-v22.js','/world-v23.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png','/kitchen.webp','/flowers.webp'];
+const CACHE = 'daddy-offline-20261210-home-v64-pond-map-walk';
+const ASSETS = ['/config.js','/world-v22.js','/world-v23.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png','/kitchen.webp','/flowers.webp','/pond.webp','/map-color.webp'];
 const HOME = '/';
 // Reconstruct cached navigation responses so redirected responses are never
 // returned to a navigation whose redirect mode is manual.
