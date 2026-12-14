@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'daddy-offline-20261214-v69.8.6-smooth-motion';
+const CACHE = 'daddy-offline-20261214-v69.9-peaceful-pond';
 const ASSETS = ['/health-calendar.js','/health-calendar.css','/config.js','/world-v22.js','/world-v23.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png','/kitchen-v692.webp','/flowers.webp','/pond.webp','/map-color.webp','/gym.webp','/pose-sit.webp','/pose-cook.webp','/pose-lift.webp','/pose-helper.webp','/pose-water.webp','/pose-kid-sit.webp'];
 const HOME = '/';
 // Reconstruct cached navigation responses so redirected responses are never
