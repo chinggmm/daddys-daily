@@ -122,9 +122,8 @@ function recallExcess(w,d){const entries=dailyEntries(w,d);if(entries.length<=1)
 old.ddRewardManage={recallOne,restoreOne,ordinaryKey};
 function update(api){const w=api.state(),d=today();let changed=false;if(!w.v23Since){w.v23Since=d;changed=true}if(!w.seed){w.seed=String(old.hash(String(Date.now())+Math.random()));changed=true}if(!validRoom(w.place)){w.place='home';changed=true}if(!w.v23Display){w.v23Display={};changed=true}
 // Correct only the known over-distribution date, preserving special and historical rewards.
-if(!w.ddRewardApplied?.migration694){recallExcess(w,'2026-12-10');(w.ddRewardApplied??={}).migration694='done';changed=true;}
 const settings=old.remoteSettings(),ratio=api.ratios()[d]?.kcal,key='v23-daily-'+d;
-if(settings.enabled&&Number.isFinite(ratio)&&ratio>=70&&!dailyEntries(w,d).length&&!Object.values(w.ddRewardArchive||{}).some(m=>m.date===d)&&!w.mail[key]){const win=ratio>=100||(old.hash(w.seed+d+'daily15')>>>0)%100<15;if(win){const available=gifts.filter(x=>!w.owned.includes(prefix+x.id)&&!Object.values(w.mail).some(m=>m.gift===prefix+x.id));if(available.length){const item=available[(old.hash(w.seed+d+'dailyitem')>>>0)%available.length];changed=old.queue(w,key,prefix+item.id,'',d)||changed}}}
+// Cozy Home: ordinary daily rewards paused.
 changed=old.applyRemote(w)||changed;if(changed)api.save();return w}
 
 function equipNew(w,id){const item=byId(id);if(!item)return;const k=item.place+':'+item.slot;if(!w.v23Display[k])w.v23Display[k]=id}
