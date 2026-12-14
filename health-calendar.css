@@ -26,3 +26,9 @@
 #dd55b-living #dhc-room-calendar>strong{font-size:clamp(12px,43cqw,30px);color:#4d6253;margin:5% 0;}
 #dd55b-living #dhc-room-calendar>small{font-size:clamp(6px,15cqw,11px);color:#786349;margin:0;}
 #dd55b-living #dhc-room-calendar:focus-visible{outline:2px solid #75978a;outline-offset:3px;}
+
+/* V69.9.1: calendar painted into the actual room, only the accessible hit target remains. */
+#dd55b-living #dhc-room-calendar.dhc-wall-calendar{position:absolute!important;left:56.1%!important;top:60.6%!important;width:9.2%!important;height:11.4%!important;min-width:44px!important;min-height:44px!important;max-width:none!important;margin:0!important;padding:0!important;display:block!important;appearance:none!important;-webkit-appearance:none!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;z-index:5!important;overflow:visible!important;cursor:pointer;touch-action:manipulation;pointer-events:auto!important;}
+#dd55b-living #dhc-room-calendar.dhc-wall-calendar::before,#dd55b-living #dhc-room-calendar.dhc-wall-calendar::after{display:none!important;content:none!important;}
+#dd55b-living #dhc-room-calendar.dhc-wall-calendar>*{display:none!important;}
+#dd55b-living #dhc-room-calendar.dhc-wall-calendar:focus-visible{outline:2px solid #507a6b!important;outline-offset:3px;}
