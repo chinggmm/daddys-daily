@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'daddy-offline-20261214-v69.10.13.3-seed-art';
+const CACHE = 'daddy-offline-20261214-v69.10.13.3.1-map-fit';
 const ASSETS = ['/mood-art/happy.webp','/mood-art/calm.webp','/mood-art/tired.webp','/mood-art/sad.webp','/mood-art/miss.webp','/mood-art/care.webp','/mood-art/lonely.webp','/mood-art/confused.webp','/mood-art/worried.webp','/mood-art/annoyed.webp','/mood-art/neutral.webp','/mood-art/hurt.webp','/health-calendar.js','/health-calendar.css','/config.js','/world-v22.js','/world-v23.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png','/kitchen-v692.webp','/flowers.webp','/secret-garden-v13.webp','/garden132-dad-idle.webp','/garden132-dad-plant.webp','/garden132-dad-water.webp','/garden132-kid-idle.webp','/garden132-kid-seed.webp','/garden132-kid-water.webp','/garden132-sprout.webp','/garden132-bud.webp','/garden132-bloom.webp','/garden132-seed.webp','/garden132-tulip-packet.webp','/pond.webp','/map-color.webp','/gym.webp','/pose-sit.webp','/pose-cook.webp','/pose-lift.webp','/pose-helper.webp','/pose-water.webp','/pose-kid-sit.webp'];
 const HOME = '/';
 // Reconstruct cached navigation responses so redirected responses are never
