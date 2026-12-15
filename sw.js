@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'daddy-offline-20261214-v69.10.1-embedded-mood';
+const CACHE = 'daddy-offline-20261214-v69.10.2.1-painted-bp-fix';
 const ASSETS = ['/mood-art/happy.webp','/mood-art/calm.webp','/mood-art/tired.webp','/mood-art/sad.webp','/mood-art/miss.webp','/mood-art/care.webp','/mood-art/lonely.webp','/mood-art/confused.webp','/mood-art/worried.webp','/mood-art/annoyed.webp','/mood-art/neutral.webp','/mood-art/hurt.webp','/health-calendar.js','/health-calendar.css','/config.js','/world-v22.js','/world-v23.js','/daddy-sync.js','/manifest.webmanifest','/app-icon-192.png','/app-icon-512.png','/apple-touch-icon.png','/kitchen-v692.webp','/flowers.webp','/pond.webp','/map-color.webp','/gym.webp','/pose-sit.webp','/pose-cook.webp','/pose-lift.webp','/pose-helper.webp','/pose-water.webp','/pose-kid-sit.webp'];
 const HOME = '/';
 // Reconstruct cached navigation responses so redirected responses are never
@@ -15,7 +15,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   await c.put(HOME, await cleanHTML(await fetch(HOME,{cache:'reload',redirect:'follow'})));
   for (const path of ASSETS) {
     const r = await fetch(path,{cache:'reload'});
-    if (!r.ok || (/\.js$/.test(path) && !/(javascript|ecmascript)/i.test(r.headers.get('content-type') || ''))) throw new Error('Missing asset '+path);
+    if (!r.ok || (/\.js$/.test(path) && !/(javascript|ecmascript)/i.test(r.headers.get('content-type') || ''))) {if(path.startsWith('/mood-art/'))continue;throw new Error('Missing asset '+path);}
     await c.put(path,r);
   }
   await self.skipWaiting();
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
   if(home) {
     e.respondWith((async()=>{
       try {
-        const r=await fetch(req);
+        const r=await fetch(req,{cache:"reload"});
         if(r.type==='opaqueredirect'||r.ok) return r;
         throw new Error('HTTP '+r.status);
       } catch(err) {
