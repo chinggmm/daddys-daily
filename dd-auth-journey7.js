@@ -41,6 +41,18 @@ window.addEventListener('online',()=>{if(session)sync();else probe()});window.ad
 // Entry API: preserve original Supabase credentials/session and existing health data.
 window.DDJourneyAuth={
  hasSession:()=>!!session,
+ async requestRecovery(email){
+  const redirect=new URL('/',location.origin).href;
+  await req('/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email}});
+ },
+ async recoveryUser(token){
+  const user=await req('/auth/v1/user',{token});if(!user?.id)throw Error('ลิงก์ไม่ถูกต้องหรือหมดอายุ');return {email:user.email||''};
+ },
+ async resetPassword(token,password){
+  if(typeof password!=='string'||password.length<8)throw Error('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');
+  await req('/auth/v1/user',{method:'PUT',token,body:{password}});
+  // Recovery must not adopt a session or reassign local data.
+ },
  async enter(email,password){
   if(busy)throw Error('กำลังตรวจบัญชี กรุณาลองอีกครั้ง');
   let a;
