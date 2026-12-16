@@ -41,21 +41,10 @@ window.addEventListener('online',()=>{if(session)sync();else probe()});window.ad
 // Entry API: preserve original Supabase credentials/session and existing health data.
 window.DDJourneyAuth={
  hasSession:()=>!!session,
- async requestRecovery(email){
-  const redirect=new URL('/',location.origin).href;
-  await req('/auth/v1/recover?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email}});
- },
- async recoveryUser(token){
-  const user=await req('/auth/v1/user',{token});if(!user?.id)throw Error('ลิงก์ไม่ถูกต้องหรือหมดอายุ');return {email:user.email||''};
- },
- async resetPassword(token,password){
-  if(typeof password!=='string'||password.length<8)throw Error('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');
-  await req('/auth/v1/user',{method:'PUT',token,body:{password}});
-  // Recovery must not adopt a session or reassign local data.
- },
  async enter(email,password){
   if(busy)throw Error('กำลังตรวจบัญชี กรุณาลองอีกครั้ง');
   let a;
+  if(!navigator.onLine){if(email!==undefined||!session?.id||baseline?.owner!==session.id||!baseline.verifiedAt)throw Error('เชื่อมอินเทอร์เน็ตเพื่อยืนยันบัญชีครั้งแรก');local();gateAuthorized=true;msg('ออฟไลน์ · บันทึกในเครื่อง');return {id:session.id,email:session.email,offline:true};}
   if(email!==undefined){const result=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});if(!result?.user?.id)throw Error('บัญชีไม่ถูกต้อง');if((baseline?.owner&&baseline.owner!==result.user.id)||(session?.id&&session.id!==result.user.id))throw Error('เครื่องนี้มีข้อมูลของบัญชีเดิมอยู่ ไม่สลับบัญชีเพื่อป้องกันข้อมูลปะปน');a=takeAuth(result);}
   else a=await auth();
   const user=await req('/auth/v1/user',{token:a.access});if(user?.id!==a.id)throw Error('ตรวจเจ้าของบัญชีไม่สำเร็จ');
@@ -80,7 +69,7 @@ window.DDJourneyAuth={
  },
  async seen(owner){const a=await auth();if(!gateAuthorized||a.id!==owner)throw Error('บัญชีเปลี่ยน');const rows=await req('/rest/v1/daddy_opening_seen_v6911?owner_id=eq.'+encodeURIComponent(owner)+'&opening_id=eq.welcome-v1&select=opening_id',{token:a.access});return Array.isArray(rows)&&rows.some(r=>r.opening_id==='welcome-v1');},
  async finish(owner){const a=await auth();if(!gateAuthorized||a.id!==owner)throw Error('บัญชีเปลี่ยน');try{await req('/rest/v1/daddy_opening_seen_v6911',{method:'POST',token:a.access,prefer:'return=representation,resolution=ignore-duplicates',body:{owner_id:owner,opening_id:'welcome-v1'}})}catch(e){if(e.code!==409)throw e}if(!await this.seen(owner))throw Error('ยังบันทึกสถานะรับชมไม่สำเร็จ');},
- unlock(){if(!gateAuthorized||!session)throw Error('ยังไม่ยืนยันบัญชี');sync();},
+ unlock(){if(!gateAuthorized||!session)throw Error('ยังไม่ยืนยันบัญชี');if(navigator.onLine)sync();},
  lock(){gateAuthorized=false;}
 };
 })();

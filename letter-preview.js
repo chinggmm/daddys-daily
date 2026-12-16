@@ -1,1 +1,2 @@
+window.DDGiftGrid(document.getElementById('gift-grid'));
 document.getElementById('preview').onclick=()=>{document.getElementById('result').textContent='รับของขวัญจำลองแล้วค่ะ — ไม่มีข้อมูลจริงถูกเปลี่ยน';};
