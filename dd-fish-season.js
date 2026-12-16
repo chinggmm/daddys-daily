@@ -10,7 +10,7 @@ const journalKey='dd-fish-season-journal:'+owner, doneKey='dd-fish-season-done:'
 const verified=await fetch(cfg.url+'/auth/v1/user',{headers:{apikey:cfg.key,Authorization:'Bearer '+session.access},cache:'no-store'});if(!verified.ok||(await verified.json()).id!==owner)return false;
 if(localStorage.getItem(doneKey))return !localStorage.getItem(letterKey);
 async function rpc(nonce=null,backup=null){const r=await fetch(cfg.url+'/rest/v1/rpc/daddy_fish_season_claim',{method:'POST',headers:{apikey:cfg.key,Authorization:'Bearer '+session.access,'Content-Type':'application/json'},body:JSON.stringify({p_nonce:nonce,p_backup:backup}),cache:'no-store'});if(!r.ok)throw Error('ยังตรวจสิทธิ์ฤดูกาลใหม่ไม่ได้');return r.json()}
-let j=read(journalKey);if(!j){const status=await rpc();if(status!=='ready')return false;const before=snapshot();if(!before[keys[0]]&&!before[keys[1]])return false;j={nonce:crypto.randomUUID(),before,after:prepare(before)};localStorage.setItem(journalKey,JSON.stringify(j));}
+let j=read(journalKey);if(!j){const status=await rpc();if(status!=='ready')return false;const before=snapshot();j={nonce:crypto.randomUUID(),before,after:prepare(before)};localStorage.setItem(journalKey,JSON.stringify(j));}
 if(await rpc(j.nonce,j.before)!=='claimed')return false;
 if(read('daddy-sync-session-v1')?.id!==owner||read('daddy-sync-baseline-v1')?.owner!==owner)throw Error('บัญชีเปลี่ยน');const now=snapshot();if(keys.some(k=>now[k]!==j.before[k]&&now[k]!==j.after[k]))throw Error('ข้อมูลเปลี่ยนระหว่างสำรอง ไม่รีเซ็ต');
 for(const k of keys)localStorage.setItem(k,j.after[k]);if(keys.some(k=>localStorage.getItem(k)!==j.after[k]))throw Error('ยังบันทึกไม่ครบ');localStorage.setItem(doneKey,'1');return true;

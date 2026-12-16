@@ -44,15 +44,26 @@ window.DDJourneyAuth={
  async enter(email,password){
   if(busy)throw Error('กำลังตรวจบัญชี กรุณาลองอีกครั้ง');
   let a;
-  if(email!==undefined){const result=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});if(!result?.user?.id)throw Error('บัญชีไม่ถูกต้อง');if((baseline?.owner&&baseline.owner!==result.user.id)||(session?.id&&session.id!==result.user.id))throw Error('เครื่องนี้มีข้อมูลของบัญชีเดิมอยู่ ไม่สลับบัญชีเพื่อป้องกันข้อมูลปะปน');if(!baseline?.owner&&!session?.id)throw Error('ยังยืนยันเจ้าของข้อมูลเดิมในเครื่องไม่ได้ กรุณาใช้เครื่องที่เคยซิงก์บัญชีนี้ก่อน');a=takeAuth(result);}
+  if(email!==undefined){const result=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});if(!result?.user?.id)throw Error('บัญชีไม่ถูกต้อง');if((baseline?.owner&&baseline.owner!==result.user.id)||(session?.id&&session.id!==result.user.id))throw Error('เครื่องนี้มีข้อมูลของบัญชีเดิมอยู่ ไม่สลับบัญชีเพื่อป้องกันข้อมูลปะปน');a=takeAuth(result);}
   else a=await auth();
   const user=await req('/auth/v1/user',{token:a.access});if(user?.id!==a.id)throw Error('ตรวจเจ้าของบัญชีไม่สำเร็จ');
-  if(baseline?.owner!==a.id||!baseline?.verifiedAt)throw Error('ยังไม่มีสำเนาสุขภาพที่ยืนยันเจ้าของบัญชีนี้ จึงไม่เปิดข้อมูลในเครื่อง');
-  // Compare remote and local without writing either side. Only allow known baseline or exact match.
-  const rows=await req('/rest/v1/daddy_health_backup?owner_id=eq.'+encodeURIComponent(a.id)+'&select=revision,payload',{token:a.access});const remote=rows?.[0];if(!remote||!validBackup(remote.payload))throw Error('ยังตรวจข้อมูลสุขภาพบน Cloud ไม่สำเร็จ');
-  const rd=await hash(cleanState(remote.payload)),ld=await hash(local());
-  if(rd!==ld&&(baseline.revision!==remote.revision||baseline.digest!==rd))throw Error('ข้อมูลสองเครื่องไม่ตรงกัน ระบบยังไม่เขียนทับข้อมูลใด ๆ');
-  if(rd===ld)remember(a.id,remote.revision,rd);
+  if(baseline?.owner&&baseline.owner!==a.id)throw Error('เจ้าของข้อมูลไม่ตรงกัน');
+  const path='/rest/v1/daddy_health_backup',filter='?owner_id=eq.'+encodeURIComponent(a.id)+'&select=revision,payload';
+  const rows=await req(path+filter,{token:a.access});let remote=rows?.[0]||null;
+  const snapshot=local(),ld=await hash(snapshot);
+  if(remote&&!validBackup(remote.payload))throw Error('ข้อมูล Cloud ไม่ผ่านการตรวจสอบ');
+  if(!baseline?.owner){
+    if(remote&&await hash(cleanState(remote.payload))!==ld)throw Error('ข้อมูลในเครื่องต่างจาก Cloud กรุณาใช้เครื่องเดิมหรือสำรองข้อมูลก่อน ระบบจะไม่เขียนทับ');
+    if(!confirm('ยืนยันว่าข้อมูลสุขภาพและเกมในเครื่องนี้เป็นของบัญชี '+(a.email||a.id)+' จริงหรือไม่? ระบบจะไม่ลบข้อมูลเดิม'))throw Error('ยังไม่ได้ยืนยันเจ้าของข้อมูล');
+    if(!remote){await req(path,{method:'POST',token:a.access,prefer:'return=representation',body:{owner_id:a.id,payload:snapshot,revision:1}});remote=(await req(path+filter,{token:a.access}))?.[0];}
+    if(!remote||!validBackup(remote.payload)||await hash(cleanState(remote.payload))!==ld)throw Error('ยังตรวจสอบสำเนา Cloud ไม่สำเร็จ');
+    remember(a.id,remote.revision,ld);
+  }else{
+    if(!remote)throw Error('ไม่พบสำเนา Cloud เดิม ระบบไม่เขียนทับ');
+    const rd=await hash(cleanState(remote.payload));
+    if(rd!==ld&&(baseline.revision!==remote.revision||baseline.digest!==rd))throw Error('ข้อมูลสองเครื่องไม่ตรงกัน ระบบยังไม่เขียนทับข้อมูลใด ๆ');
+    if(rd===ld)remember(a.id,remote.revision,rd);
+  }
   gateAuthorized=true;return {id:a.id,email:a.email};
  },
  async seen(owner){const a=await auth();if(!gateAuthorized||a.id!==owner)throw Error('บัญชีเปลี่ยน');const rows=await req('/rest/v1/daddy_opening_seen_v6911?owner_id=eq.'+encodeURIComponent(owner)+'&opening_id=eq.welcome-v1&select=opening_id',{token:a.access});return Array.isArray(rows)&&rows.some(r=>r.opening_id==='welcome-v1');},
