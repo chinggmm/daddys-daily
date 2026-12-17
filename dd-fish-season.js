@@ -15,7 +15,7 @@ function prepare(before){
  const f=Number(p.giftFood||0),w=Number(p.giftWater||0);if(!Number.isFinite(f)||!Number.isFinite(w))throw Error('ทรัพยากรไม่ถูกต้อง');
  p.giftFood=f+5;p.giftWater=w+1000;
  m.items.unshift({id:'fish-season-letter-v2',kind:'card',title,text,date:day(),art:0});
- return {[keys[0]]:JSON.stringify([...fish,25]),[keys[1]]:JSON.stringify(p),[keys[2]]:JSON.stringify(m)};
+ if(Array.isArray(p.aquaTanks?.green)){if(p.aquaTanks.green.length<12)p.aquaTanks.green.push(25);else p.aquaReserve=[...(p.aquaReserve||[]),25];return {[keys[0]]:before[keys[0]],[keys[1]]:JSON.stringify(p),[keys[2]]:JSON.stringify(m)}}return {[keys[0]]:JSON.stringify([...fish,25]),[keys[1]]:JSON.stringify(p),[keys[2]]:JSON.stringify(m)};
 }
 function commit(){
  if(localStorage.getItem(doneKey))return true;
