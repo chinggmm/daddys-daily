@@ -31,7 +31,7 @@ const brownie=()=>food(0,0,1,'brownie');const jar=()=>R(-13,-31,26,31,'#e4f1e4',
 const toy=(c='#dcb6a1')=>O(0,0,13,10,c)+O(0,-15,14,12,c)+O(-11,-24,6,6,c)+O(11,-24,6,6,c)+O(-4,-15,1.7,2,'#54616a')+O(4,-15,1.7,2,'#54616a')+O(0,-10,3,2,'#54616a');
 const dumb=(c)=>L('M-18-9H18','#607e90',5)+R(-24,-18,11,18,c,3)+R(13,-18,11,18,c,3)+L('M-20-15v12M19-15v12','#fff7e8',1.3);
 const bottle=()=>R(-8,-31,16,31,'#78c8ce',5,'#6499a7')+R(-5,-37,10,8,'#5c8998',2)+R(-5,-20,10,10,'#f6f8e6',2);
-const turtle=()=>`<image href="pond-turtle-cozy.webp" x="-25" y="-18" width="54" height="36" preserveAspectRatio="xMidYMid meet"/>`;
+const turtle=()=>O(0,-2,16,10,'#76b678','#5d936d')+O(15,-4,7,6,'#9bd19a')+O(-10,7,5,4,'#9bd19a')+O(8,7,5,4,'#9bd19a')+L('M-8-9L0 6 8-9M-14-1H13','#5d936d',1.5)+O(17,-6,1.4,1.4,'#38565c');
 const lotus=()=>O(0,2,24,9,'#77bd91')+L('M0 2l18-7','#def4b9',2)+flower22(0,1,0,.9);
 const blooms=(i)=>[-28,0,28].map((x,j)=>flower22(x,j%2?0:6,i+j,.92)).join('');
 const bowl=()=>O(0,-5,20,7,'#e9f6e6')+L('M-20-5Q-17 10 0 10T20-5Z','#91b5a2',1.5,'#b2d9c4')+O(-6,-10,8,7,'#f5c76a')+O(7,-10,9,8,'#e99a7d');
@@ -122,8 +122,9 @@ function recallExcess(w,d){const entries=dailyEntries(w,d);if(entries.length<=1)
 old.ddRewardManage={recallOne,restoreOne,ordinaryKey};
 function update(api){const w=api.state(),d=today();let changed=false;if(!w.v23Since){w.v23Since=d;changed=true}if(!w.seed){w.seed=String(old.hash(String(Date.now())+Math.random()));changed=true}if(!validRoom(w.place)){w.place='home';changed=true}if(!w.v23Display){w.v23Display={};changed=true}
 // Correct only the known over-distribution date, preserving special and historical rewards.
+if(!w.ddRewardApplied?.migration694){recallExcess(w,'2026-12-10');(w.ddRewardApplied??={}).migration694='done';changed=true;}
 const settings=old.remoteSettings(),ratio=api.ratios()[d]?.kcal,key='v23-daily-'+d;
-// Cozy Home: ordinary daily rewards paused.
+if(settings.enabled&&Number.isFinite(ratio)&&ratio>=70&&!dailyEntries(w,d).length&&!Object.values(w.ddRewardArchive||{}).some(m=>m.date===d)&&!w.mail[key]){const win=ratio>=100||(old.hash(w.seed+d+'daily15')>>>0)%100<15;if(win){const available=gifts.filter(x=>!w.owned.includes(prefix+x.id)&&!Object.values(w.mail).some(m=>m.gift===prefix+x.id));if(available.length){const item=available[(old.hash(w.seed+d+'dailyitem')>>>0)%available.length];changed=old.queue(w,key,prefix+item.id,'',d)||changed}}}
 changed=old.applyRemote(w)||changed;if(changed)api.save();return w}
 
 function equipNew(w,id){const item=byId(id);if(!item)return;const k=item.place+':'+item.slot;if(!w.v23Display[k])w.v23Display[k]=id}
