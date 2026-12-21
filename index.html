@@ -68,7 +68,9 @@ header{min-height:48px;margin-bottom:24px}.brand{color:#345d7c;text-shadow:0 1px
 .sea-fishing-scene .sea-ripple-extra{animation-delay:.35s}
 .sea-fishing-scene .sea-fishing-tap{inset:0;position:absolute;z-index:4;width:100%;height:100%}
 .sea-fishing-scene .sea-catch{width:min(68%,260px);top:42%}
-.sea-fishing-scene .sea-notice{font-size:clamp(13px,2.2vw,19px);padding:7px 12px;bottom:3%}
+.sea-fishing-scene .sea-notice{font-size:clamp(13px,2.2vw,19px);padding:7px 12px;bottom:3%;max-width:92%;line-height:1.45;white-space:pre-line}
+.sea-fishing-scene .sea-fishing-tap:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.sea-fishing-scene .sea-catch small{font-size:12px;line-height:1.35}
 @media(max-aspect-ratio:4/5){.sea-fishing-scene .sea-exit{width:34px;height:34px;left:6px;top:6px}.sea-fishing-scene .sea-notice{font-size:12px;max-width:92%}.sea-fishing-scene .sea-catch{padding:8px}.sea-fishing-scene .sea-catch img{height:65px}}
 
 .sea-frame.sea-portrait .sea-cast{left:95%;top:48%;width:4%}
@@ -990,7 +992,11 @@ function ddSeaOpen(){
  function pose(index,previous=index){const p=points[index],q=points[previous],dx=q[0]-p[0];if(dx!==0){dad.style.setProperty('--face',dx>0?-1:1);kid.style.setProperty('--face',dx>0?-1:1)}dad.style.left=p[0]+'%';dad.style.top=p[1]+'%';const gap=portrait?13:10;const side=dx>0?1:-1;const kx=p[0]+gap*side;const nearEdge=kx<6||kx>94;kid.style.left=(nearEdge?p[0]-gap*side:kx)+'%';kid.style.top=Math.min(98,p[1]+(portrait?1.5:2))+'%'}
  pose(0);
  const message=make('div','sea-notice');message.setAttribute('role','status');message.hidden=true;frame.append(message);
- let noticeTimer=0;function notice(t){message.textContent=t;message.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>message.hidden=true,5500)}
+ let noticeTimer=0;function notice(t){message.textContent=t;message.hidden=false;clearTimeout(noticeTimer);if(!fishingFrame)noticeTimer=setTimeout(()=>message.hidden=true,5500)}
+ function fishingNotice(t,p=dd14Store()){
+  const count=p.oceanFishingDay===dd14Today()?Math.max(0,Number(p.oceanFishingCount)||0):0;
+  notice(t+'\n'+(count>=12?'วันนี้ตกปลาครบ 12 ครั้งแล้วค่ะ':'แตะคันเบ็ดหรือผิวน้ำเพื่อตกปลาอีกครั้ง · '+count+'/12'));
+ }
  function route(dest){const q=[[at]],seen=new Set([at]);while(q.length){const path=q.shift(),n=path.at(-1);if(n===dest)return path.slice(1);for(const k of links[n])if(!seen.has(k)){seen.add(k);q.push([...path,k])}}return []}
  function walk(dest,done){if(busy||closed||book)return;busy=true;dad.classList.add('walking');kid.classList.add('walking');const path=route(dest);const step=()=>{if(closed)return;if(!path.length){busy=false;dad.classList.remove('walking');kid.classList.remove('walking');done?.();return}const prev=at;at=path.shift();pose(at,prev);timer=setTimeout(step,matchMedia('(prefers-reduced-motion: reduce)').matches?30:650)};step()}
  function returnBeach(){
@@ -1005,18 +1011,21 @@ function ddSeaOpen(){
    if(fishUI){fishUI.remove();fishUI=null}
    fishingFrame=make('div','sea-frame sea-fishing-scene');
    fishingFrame.append(img('sea-story-3.webp','sea-bg','พ่อหมีและเพนกวินนั่งตกปลาที่ปลายสะพาน'));
-   fishingFrame.append(btn('ตกปลาอีกครั้ง','sea-hot sea-fishing-tap',catchFish),btn('กลับชายทะเล','sea-back sea-exit',returnBeach,'‹'));
+   fishingFrame.append(btn('แตะคันเบ็ดหรือผิวน้ำเพื่อตกปลา','sea-hot sea-fishing-tap',catchFish),btn('กลับชายทะเล','sea-back sea-exit',returnBeach,'‹'));
    fishingFrame.append(message);frame.hidden=true;d.append(fishingFrame);
   }
   catchFish();
  }
- function catchFish(){if(busy||book||closed||!fishingFrame)return;const p=dd14Store(),today=dd14Today();if(p.oceanFishingDay===today&&p.oceanFishingCount>=12){notice('วันนี้พักตกปลากันก่อนนะคะพ่อ');return}busy=true;if(fishUI){fishUI.remove();fishUI=null}const cast=make('span','sea-cast'),ripple=make('span','sea-cast sea-ripple-extra');fishingFrame.append(cast,ripple);notice('รอเพื่อนตัวเล็กๆ จากทะเลกันนะคะ');timer=setTimeout(()=>{cast.remove();ripple.remove();if(closed||!fishingFrame)return;const fresh=dd14Store(),result=ddSeaCatch(fresh,dd14Today());busy=false;
- if(result.status==='locked'||result.status==='limit'){notice('วันนี้พักก่อนนะคะ');return}
- if(!dd14Save(fresh)){notice('ยังบันทึกไม่ได้ค่ะ ลองอีกครั้งนะคะ');return}
- if(!['caught','sighting','trash'].includes(result.status)){notice(result.status==='full'?'ที่เลี้ยงชนิดนี้เต็มแล้วค่ะ':'ครั้งนี้ยังไม่มีเพื่อนมาเลยค่ะ');return}
+ function catchFish(){if(busy||book||closed||!fishingFrame)return;const p=dd14Store(),today=dd14Today();if(p.oceanFishingDay===today&&p.oceanFishingCount>=12){fishingNotice('วันนี้พักตกปลากันก่อนนะคะพ่อ',p);return}busy=true;if(fishUI){fishUI.remove();fishUI=null}const cast=make('span','sea-cast'),ripple=make('span','sea-cast sea-ripple-extra');fishingFrame.append(cast,ripple);notice('กำลังตกปลา… รอเพื่อนตัวเล็กๆ จากทะเลกันนะคะ');timer=setTimeout(()=>{cast.remove();ripple.remove();if(closed||!fishingFrame)return;const fresh=dd14Store(),result=ddSeaCatch(fresh,dd14Today());busy=false;
+ if(result.status==='locked'||result.status==='limit'){fishingNotice('วันนี้พักก่อนนะคะ',fresh);return}
+ if(!dd14Save(fresh)){fishingNotice('ยังบันทึกไม่ได้ค่ะ ลองอีกครั้งนะคะ');return}
+ if(!['caught','sighting','trash'].includes(result.status)){fishingNotice(result.status==='full'?'ที่เลี้ยงชนิดนี้เต็มแล้วค่ะ':'ครั้งนี้ยังไม่มีเพื่อนมาเลยค่ะ',fresh);return}
  if(fishUI)fishUI.remove();fishUI=make('div','sea-catch');
  const trash=result.status==='trash',sighting=result.status==='sighting',name=trash?result.name:ddOceanSpecies()[result.id][0];
- fishUI.append(img((trash?'trash-':'ocean-fish-')+result.id+'.webp','',name),make('strong','',(sighting?'พบ ': '')+name+(result.qty>1?' × '+result.qty:'')),make('small','',trash?'เก็บออกจากทะเลแล้ว ขอบคุณนะคะพ่อ':sighting?'ว่ายผ่านไปแล้ว · บันทึกการพบเห็น':result.personalAdded?'เข้าตู้พ่อ '+result.personalAdded+' ตัว · บันทึกในสมุดแล้ว':ddJellyIs(result.id)?'เก็บเพิ่มในสมุดสำรวจทะเลแล้ว':ddOceanMapRevealed()?'บันทึกชนิดสัตว์ใน Aquarium แล้ว':'บันทึกในสมุดสำรวจทะเลแล้ว'));fishingFrame.append(fishUI);const card=fishUI;card.onclick=()=>card.remove();setTimeout(()=>card.remove(),4200);
+ fishUI.append(img((trash?'trash-':'ocean-fish-')+result.id+'.webp','',name),make('strong','',(sighting?'พบ ': '')+name+(result.qty>1?' × '+result.qty:'')),make('small','',trash?'เก็บออกจากทะเลแล้ว ขอบคุณนะคะพ่อ':sighting?'ว่ายผ่านไปแล้ว · บันทึกการพบเห็น':result.personalAdded?'เข้าตู้พ่อ '+result.personalAdded+' ตัว · บันทึกในสมุดแล้ว':ddJellyIs(result.id)?'เก็บเพิ่มในสมุดสำรวจทะเลแล้ว':ddOceanMapRevealed()?'บันทึกชนิดสัตว์ใน Aquarium แล้ว':'บันทึกในสมุดสำรวจทะเลแล้ว'));fishUI.append(make('small','','แตะการ์ดเพื่อปิด'));
+ const card=fishUI;card.setAttribute('role','button');card.setAttribute('aria-label','ปิดผลการตกปลา');card.tabIndex=0;
+ const dismiss=()=>{card.remove();if(fishUI===card)fishUI=null};card.onclick=dismiss;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dismiss()}};
+ fishingFrame.append(card);fishingNotice(trash?'เก็บขยะจากทะเลได้ค่ะ':sighting?'พบเพื่อนตัวใหญ่ในทะเลค่ะ':'ตกได้ '+name+' แล้วค่ะ',fresh);
  },matchMedia('(prefers-reduced-motion: reduce)').matches?50:2300)}
  function showBook(){if(book||closed)return;book=make('section','sea-book');const top=make('div','sea-book-top');top.append(make('h2','','สมุดสำรวจทะเล'),btn('ปิดสมุด','sea-back',()=>{book.remove();book=null},'×'));book.append(top);ddOceanAlbumMount(book);frame.append(book)}
  function hot(label,x,y,w,h,fn){const e=btn(label,'sea-hot',fn);Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});frame.append(e)}
