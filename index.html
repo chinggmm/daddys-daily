@@ -270,10 +270,10 @@ dialog.dd-ocean-view[open]{display:flex;flex-direction:column;align-items:center
 .ocean-fish.ocean-fixed{animation:none!important;transform:translateX(calc(var(--travel)*.45))}
 .ocean-personal-animal.motion-burrow,.ocean-fish.ocean-burrow{overflow:hidden;animation:none!important;transform:translate(-50%,-100%);border-radius:0}
 .ocean-fish.ocean-burrow{transform:translate(-50%,-100%)}
-img[data-eel-color="79"]:not(.unknown){filter:sepia(.9) saturate(2.3) hue-rotate(350deg) brightness(1.12)}
-img[data-eel-color="80"]:not(.unknown){filter:sepia(.8) saturate(1.65) hue-rotate(150deg) brightness(.84)}
+img[data-eel-color="80"]:not(.unknown){filter:sepia(.9) saturate(2.3) hue-rotate(350deg) brightness(1.12)}
+img[data-eel-color="81"]:not(.unknown){filter:sepia(.8) saturate(1.65) hue-rotate(150deg) brightness(.84)}
 .ocean-personal-animal.motion-burrow img,.ocean-fish.ocean-burrow img{transform-origin:50% 100%;animation:ddGardenEelPeek var(--period,10s) var(--delay,0s) infinite ease-in-out!important}
-@keyframes ddGardenEelPeek{0%,100%{transform:translateY(36%) rotate(-2deg)}24%{transform:translateY(24%) rotate(2deg)}48%{transform:translateY(61%) rotate(0deg)}62%{transform:translateY(87%) rotate(1deg)}84%{transform:translateY(33%) rotate(-2deg)}}
+@keyframes ddGardenEelPeek{0%,100%{transform:translateY(62%) rotate(-1deg)}24%{transform:translateY(50%) rotate(1deg)}48%{transform:translateY(76%) rotate(0deg)}62%{transform:translateY(92%) rotate(0deg)}84%{transform:translateY(58%) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.ocean-personal-animal.motion-burrow img,.ocean-fish.ocean-burrow img{animation:none!important;transform:translateY(36%)}}
 
 .ocean-personal-animal.motion-squid img{animation:ddSeaSquidPulse 4s ease-in-out infinite}
@@ -341,7 +341,27 @@ img[data-eel-color="80"]:not(.unknown){filter:sepia(.8) saturate(1.65) hue-rotat
 .dd-recipe-object:focus-visible{outline:2px solid #245b64!important;outline-offset:4px}.dd-recipe-hint{text-align:center;margin:8px 0 2px;font-size:13px;line-height:1.5;color:#456476}
 .dd-recipe-dialog{position:fixed;inset:0;margin:auto;width:min(94vw,640px);max-width:94vw;max-height:92vh;max-height:92dvh;box-sizing:border-box;border:1px solid #d5d8c7;border-radius:20px;background:#fffdf6;color:#2d5148;box-shadow:0 12px 44px #233d4055;padding:0;font-family:inherit;overflow:auto;overscroll-behavior:contain}
 .dd-recipe-dialog::backdrop{background:#233a3a99}.dd-recipe-head{position:sticky!important;top:0;z-index:2;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin:0!important;padding:16px;background:#eff3e6;border-bottom:1px solid #d9e1ce;box-shadow:0 5px 15px #243e3210}.dd-recipe-head h2{margin:3px 0;font-size:22px;line-height:1.4}.dd-recipe-head p{margin:0;font-size:14px}.dd-recipe-head small{font-size:12px}.dd-recipe-head button{min-height:44px;white-space:nowrap}.dd-recipe-content{padding:12px 16px 22px}.dd-recipe-intro{font-size:14px;line-height:1.6;margin:0 0 12px}.dd-recipe-content label{font-size:14px;font-weight:650}.dd-recipe-content input{width:100%;min-height:44px;box-sizing:border-box;margin:5px 0 10px}.dd-recipe-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.dd-recipe-tabs button{padding:8px 3px;font-size:13px;min-height:44px;border-radius:10px;white-space:normal}.dd-recipe-tabs button[aria-pressed=true]{background:#2b6a55;color:white;border-color:#2b6a55}.dd-recipe-count{font-size:13px;color:#4e6d60;margin:10px 0 7px}.dd-recipe-list{display:grid;gap:9px;scroll-margin-top:114px}.dd-recipe-card{background:#fff;border:1px solid #dce7dd;border-radius:13px;overflow:hidden}.dd-recipe-card>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;padding:13px 12px;min-height:44px;list-style:none}.dd-recipe-card>summary::-webkit-details-marker{display:none}.dd-recipe-card>summary strong{font-size:16px;color:#285e4d;display:block}.dd-recipe-card>summary small{display:block;font-size:12px;color:#6a786d}.dd-recipe-card>summary>span:last-child{color:#356d69;font-size:12px;white-space:nowrap}.dd-recipe-card[open]>summary{background:#edf5e9;border-bottom:1px solid #dce7dd}.dd-recipe-card[open]>summary>span:last-child{visibility:hidden}.dd-recipe-card[open]>summary>span:last-child:after{content:'พับสูตร';visibility:visible;display:block;text-align:right}.dd-recipe-body{padding:12px;font-size:15px;line-height:1.65;color:#2e4c43}.dd-recipe-body h3{font-size:15px;margin:9px 0 4px;color:#255d4c}.dd-recipe-body p{margin:4px 0 10px}.dd-recipe-body ul,.dd-recipe-body ol{padding-left:25px;margin:4px 0 14px}.dd-recipe-body li{margin-bottom:4px}.dd-recipe-benefit{background:#eaf3e8;padding:10px;border-radius:10px}.dd-recipe-body button{min-height:44px}.dd-recipe-pagination{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}.dd-recipe-pagination button{min-height:44px}.dd-recipe-safe{border-top:1px solid #dce1d5;padding-top:12px;font-size:13px;color:#436354}.dd-recipe-safe summary{font-weight:650;cursor:pointer}.dd-recipe-safe p{margin:7px 0;line-height:1.65}@media(max-width:350px){.dd-recipe-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.dd-recipe-head h2{font-size:19px}.dd-recipe-content{padding-inline:10px}}
-</style><style id="dd59-plan-style">.dd59-plan{padding:14px;margin-top:16px;background:#eef5ed;border:1px solid #d4e4d6;border-radius:16px}.dd59-plan h3{margin:0 0 12px;color:#365e50}.dd59-plan .week-note{line-height:1.55}.dd59-plan [hidden]{display:none!important}.dd59-plan .grid.three{gap:7px}.dd59-plan .grid.three .field{min-width:0}.dd59-plan input{width:100%}</style></head><body data-dd-locked="true"><section id="ddJourneyGate" role="dialog" aria-modal="true" aria-label="เข้าสู่ Daddy’s Daily"><div class="ddjg-card"><h1>Daddy’s Daily</h1><p>กำลังเตรียมหน้าต้อนรับ...</p></div></section><main><header><div class="brand"><span id="brandName">Daddy’s Daily</span><span style="font-size:0.8em;letter-spacing:0"> ☺️</span></div><div class="dd-status"><button id="ddStatusButton" type="button" aria-expanded="false" aria-controls="ddStatusDetails" data-state="unknown">◌ ตรวจสอบ</button><div id="ddStatusDetails" class="dd-details" hidden><strong>สถานะข้อมูลคุณพ่อหมี</strong><p id="ddLocal">กำลังตรวจข้อมูลในเครื่อง</p><p id="ddCloud">กำลังตรวจเซิร์ฟเวอร์</p><p id="ddVerified">ยังไม่ยืนยันสำรองข้อมูล</p><button type="button" id="ddStatusHistory">ดูข้อมูลและสำรองไฟล์</button></div></div></header><div id="daddyConnection" class="muted" style="font-size:12px;text-align:center;margin:4px 0 12px" role="status">กำลังตรวจสอบการใช้งานออฟไลน์</div><div id="storageWarning" hidden>เบราว์เซอร์ไม่อนุญาตให้บันทึกข้อมูลถาวร ควรส่งออกไฟล์ก่อนปิดหน้านี้</div><div id="view"></div><div id="bearToast" role="status" aria-live="polite" hidden></div></main><nav class="tabs" aria-label="เมนูหลัก"><button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z M9 20v-7h6v7"/></svg>วันนี้</button><button data-tab="food"><svg viewBox="0 0 24 24"><path d="M5 3v7m4-7v7M3 7h8v3a4 4 0 0 1-8 0zM7 14v7M19 3c-3 3-4 7-4 10h4m0-10v18"/></svg>อาหาร</button><button data-tab="exercise"><svg viewBox="0 0 24 24"><path d="M3 9v6m3-9v12m0-6h12m0-6v12m3-9v6"/></svg>ออกกำลัง</button><button data-tab="body"><svg viewBox="0 0 24 24"><path d="M4 20V5h16v15zM8 9h8M12 9l2 4"/></svg>สุขภาพ</button><button data-tab="history"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M8 14h3m3 0h3m-9 4h3"/></svg>ย้อนหลัง</button><button data-tab="bear"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.8"/><circle cx="19" cy="6" r="2.8"/><path d="M3 13c0-5 4-8 9-8s9 3 9 8-4 8-9 8-9-3-9-8zM9 12h.1m5.9 0h.1M11 15h2l-1 2z"/></svg>บ้านหมี</button></nav>
+</style><style id="dd59-plan-style">.dd59-plan{padding:14px;margin-top:16px;background:#eef5ed;border:1px solid #d4e4d6;border-radius:16px}.dd59-plan h3{margin:0 0 12px;color:#365e50}.dd59-plan .week-note{line-height:1.55}.dd59-plan [hidden]{display:none!important}.dd59-plan .grid.three{gap:7px}.dd59-plan .grid.three .field{min-width:0}.dd59-plan input{width:100%}</style><style id="dd-daily-board-style">
+.dd55b-scene .dd-daily-board-object{position:absolute;left:23%;top:37%;width:7%;height:13%;z-index:16;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;cursor:pointer;touch-action:manipulation}.dd-daily-board-object:focus-visible{outline:2px solid #315d6b!important;outline-offset:3px}
+.dd-daily-dialog .dd-recipe-content{background:#f8f7ef}.dd-daily-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dd-daily-card{background:#fffdf6;border:1px solid #d8dfcc;border-radius:13px;overflow:hidden;min-width:0;display:flex;flex-direction:column}.dd-daily-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.dd-daily-card>div{padding:12px;display:flex;flex-direction:column;flex:1}.dd-daily-card small{color:#617759;font-size:12px}.dd-daily-card h3{font-size:17px;margin:7px 0}.dd-daily-card p{font-size:14px;line-height:1.55;margin:0 0 10px}.dd-daily-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}.dd-daily-actions button{font-size:13px;min-height:36px;padding:5px 9px}.dd-daily-extra{margin-top:20px;border-top:1px solid #cddbc7;padding-top:12px}.dd-daily-extra [data-daily-alternatives]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.dd-daily-extra p{line-height:1.6}.dd-daily-dialog details{margin-top:14px;font-size:13px}
+@media(max-width:480px){.dd-daily-grid,.dd-daily-extra [data-daily-alternatives]{grid-template-columns:1fr}.dd-daily-card{flex-direction:row}.dd-daily-card img{width:33%;aspect-ratio:1;object-fit:cover;align-self:stretch}.dd-daily-card h3{font-size:16px}.dd-daily-card>div{padding:9px}.dd-daily-board-object{font-size:6px!important}}
+/* Sand is the anchor: only the visible upper eel moves inside the clipped sprite. */
+.ocean-personal-animal.motion-burrow,.ocean-fish.ocean-burrow{overflow:hidden!important;animation:none!important;transform:translate(-50%,-100%)!important}
+.ocean-personal-animal.motion-fixed,.ocean-personal-animal.motion-fixed img,.ocean-fish.ocean-fixed,.ocean-fish.ocean-fixed img{animation:none!important}
+.ocean-fish.ocean-fixed{transform:translateY(-100%)!important}
+.ocean-fish.ocean-creep{animation:ddShellCreepSand var(--period,120s) var(--delay,0s) infinite ease-in-out!important}
+@keyframes ddShellCreepSand{0%,20%,100%{transform:translate(0,-100%)}45%,65%{transform:translate(var(--travel,0%), -100%)}}
+@media(prefers-reduced-motion:reduce){.ocean-fish.ocean-creep{animation:none!important;transform:translateY(-100%)}}
+</style>
+
+<style id="dd-daily-v2-style">
+.dd-daily-dialog select,.dd-daily-dialog input[type=search]{width:100%;min-width:0;min-height:39px;box-sizing:border-box;margin:6px 0 10px;border:1px solid #c4d2ba;border-radius:9px;background:#fffdf7;color:#294638;padding:7px 8px;font-size:14px}
+.dd-daily-dialog label{display:block;font-size:13px;color:#496b47;margin-top:5px}.dd-daily-card .dd-daily-picture{overflow:hidden;flex:none;align-self:center;background-color:#ececdb;width:100%;max-width:190px;aspect-ratio:1;border-radius:8px;margin-top:9px}.dd-daily-card .dd-daily-picture img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block}.dd-daily-atlas{background-image:url('daily-meal-photo-grid.png');background-size:300% 300%;background-repeat:no-repeat}
+.dd-daily-card h3{overflow-wrap:anywhere}.dd-daily-card>div:not(.dd-daily-picture){min-width:0}.dd-daily-card .dd-daily-actions button{flex:1 1 auto}.dd-daily-dialog .dd-recipe-content{overflow:auto}.dd-daily-dialog .dd-recipe-head h2{font-size:clamp(18px,4vw,24px)}
+@media(max-width:480px){.dd-daily-card .dd-daily-picture{width:30%;max-width:112px;margin:9px 0 0 8px;align-self:flex-start}.dd-daily-card .dd-daily-picture img{width:100%;height:100%}.dd-daily-card select{font-size:13px}.dd-daily-dialog .dd-recipe-head{align-items:flex-start}}
+</style>
+
+</head><body data-dd-locked="true"><section id="ddJourneyGate" role="dialog" aria-modal="true" aria-label="เข้าสู่ Daddy’s Daily"><div class="ddjg-card"><h1>Daddy’s Daily</h1><p>กำลังเตรียมหน้าต้อนรับ...</p></div></section><main><header><div class="brand"><span id="brandName">Daddy’s Daily</span><span style="font-size:0.8em;letter-spacing:0"> ☺️</span></div><div class="dd-status"><button id="ddStatusButton" type="button" aria-expanded="false" aria-controls="ddStatusDetails" data-state="unknown">◌ ตรวจสอบ</button><div id="ddStatusDetails" class="dd-details" hidden><strong>สถานะข้อมูลคุณพ่อหมี</strong><p id="ddLocal">กำลังตรวจข้อมูลในเครื่อง</p><p id="ddCloud">กำลังตรวจเซิร์ฟเวอร์</p><p id="ddVerified">ยังไม่ยืนยันสำรองข้อมูล</p><button type="button" id="ddStatusHistory">ดูข้อมูลและสำรองไฟล์</button></div></div></header><div id="daddyConnection" class="muted" style="font-size:12px;text-align:center;margin:4px 0 12px" role="status">กำลังตรวจสอบการใช้งานออฟไลน์</div><div id="storageWarning" hidden>เบราว์เซอร์ไม่อนุญาตให้บันทึกข้อมูลถาวร ควรส่งออกไฟล์ก่อนปิดหน้านี้</div><div id="view"></div><div id="bearToast" role="status" aria-live="polite" hidden></div></main><nav class="tabs" aria-label="เมนูหลัก"><button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z M9 20v-7h6v7"/></svg>วันนี้</button><button data-tab="food"><svg viewBox="0 0 24 24"><path d="M5 3v7m4-7v7M3 7h8v3a4 4 0 0 1-8 0zM7 14v7M19 3c-3 3-4 7-4 10h4m0-10v18"/></svg>อาหาร</button><button data-tab="exercise"><svg viewBox="0 0 24 24"><path d="M3 9v6m3-9v12m0-6h12m0-6v12m3-9v6"/></svg>ออกกำลัง</button><button data-tab="body"><svg viewBox="0 0 24 24"><path d="M4 20V5h16v15zM8 9h8M12 9l2 4"/></svg>สุขภาพ</button><button data-tab="history"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M8 14h3m3 0h3m-9 4h3"/></svg>ย้อนหลัง</button><button data-tab="bear"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.8"/><circle cx="19" cy="6" r="2.8"/><path d="M3 13c0-5 4-8 9-8s9 3 9 8-4 8-9 8-9-3-9-8zM9 12h.1m5.9 0h.1M11 15h2l-1 2z"/></svg>บ้านหมี</button></nav>
 <script src="/health-calendar.js?v=69.9.1"></script><script src="config.js"></script><script src="/world-v22.js?v=69.8"></script><script src="/world-v23.js?v=69.8"></script><script>
 'use strict';
 const $=s=>document.querySelector(s), config=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(document.querySelector('meta[name=daily-config]').content),c=>c.charCodeAt(0)))), key=config.instance==='daddy'?'kin-dee-v1':'kin-dee-v1-'+config.instance, meals=['เช้า','กลางวัน','เย็น','มื้อเสริม'];
@@ -629,10 +649,233 @@ function dd65Bubble(name){const note=dd65Care(name);return note?'<div class="dd6
 function ddRecipeMatches(group,q=''){const term=q.trim().toLocaleLowerCase('th');const groups=term?ddLiverRecipeGroups.map((g,index)=>({g,index})):[{g:ddLiverRecipeGroups[group]||ddLiverRecipeGroups[0],index:group}];return groups.flatMap(({g,index})=>g.ideas.map((recipe,i)=>({recipe,group:index,i}))).filter(({recipe})=>!term||[recipe.name,...recipe.ingredients,recipe.benefit].some(v=>v.toLocaleLowerCase('th').includes(term)))}
 function dd66Nutrition(r){const n=r.nutritionEstimate;let values=n;if(!values&&r.nutritionText){const a=r.nutritionText.match(/([\d.]+)\s*kcal.*?โปรตีน\s*([\d.]+).*?คาร์บ\s*([\d.]+).*?ไขมัน\s*([\d.]+)/);if(a)values={kcal:a[1],p:a[2],c:a[3],f:a[4]}}const stat=(label,val,unit)=>'<div><small>'+label+'</small><b>'+esc(String(val))+' <span>'+unit+'</span></b></div>';return '<section class="dd66-nutrition"><h3>สารอาหารที่จะได้รับ</h3><small>ค่าประมาณต่อหน่วยตัวอย่าง ไม่ใช่เป้าหมายที่ต้องทานให้ครบ</small>'+(values?'<div class="dd66-grid">'+stat('พลังงาน',values.kcal,'kcal')+stat('โปรตีน',values.p,'ก.')+stat('คาร์โบไฮเดรต',values.c,'ก.')+stat('ไขมันรวม',values.f,'ก.')+'</div>':'')+(n?'<details class="dd66-parts"><summary>ดูปริมาณที่ใช้คำนวณ</summary><p>'+esc(n.serving)+'</p><ul>'+n.parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>'+esc(n.method)+'</p></details>':r.nutritionText?'<p>'+esc(r.nutritionText)+'</p>':'')+'<h4>สารอาหารอื่นจากวัตถุดิบ (ชนิด ไม่ได้ระบุปริมาณ)</h4><ul class="dd66-types">'+(r.nutrientTypes||[]).map(x=>'<li><b>'+esc(x.label)+'</b> · '+esc(x.source)+'</li>').join('')+'</ul><p class="dd66-unknown"><b>โซเดียม / น้ำตาลเติมเพิ่ม / ไขมันอิ่มตัว / ใยอาหาร:</b> ยังไม่มีค่าปริมาณที่ยืนยันได้ ไม่เท่ากับศูนย์ ขึ้นกับสูตร ปริมาณ และเครื่องปรุงจริง</p></section>'}
 function ddRecipeCard({recipe:r,group,i}){return `<details class="dd-recipe-card"><summary>${dd65Thumb(r.name)}<span class="dd65-recipe-title"><strong>${esc(r.name)} ${r.name==="เคพกูสเบอร์รีสด"?'<small class="dd67-fav">ของโปรดพ่อ</small>':''} ${dd65Mark(r.name)}</strong><small>${esc(ddLiverRecipeGroups[group].label)}</small></span><span aria-hidden="true">เปิดสูตร</span></summary><div class="dd-recipe-body">${dd65Photo(r.name)}${dd65Bubble(r.name)}<h3>คุณประโยชน์</h3><p class="dd-recipe-benefit">${esc(r.benefit)}</p><h3>วัตถุดิบ</h3><ul>${r.ingredients.map(v=>'<li>'+esc(v)+'</li>').join('')}</ul><h3>วิธีทำ</h3><ol>${r.steps.map(v=>'<li>'+esc(v)+'</li>').join('')}</ol>${dd66Nutrition(r)}<h3>ถ้าสั่งร้านอาหาร</h3><p>${esc(r.order)}</p><button type="button" class="secondary wide" data-recipe-log="${group}:${i}">ค้นหาเพื่อบันทึกอาหาร</button></div></details>`}
-function ddRecipeOpen(scene){if(!scene?.isConnected||document.getElementById('ddRecipeBook'))return;const d=document.createElement('dialog');d.id='ddRecipeBook';d.className='dd-recipe-dialog';d.setAttribute('aria-labelledby','ddRecipeTitle');let group=0,page=0,q='';d.innerHTML=`<header class="dd-recipe-head"><div><small>สมุดในห้องครัวของพ่อ</small><h2 id="ddRecipeTitle">วันนี้ทานอะไรดีคะ</h2><p>${ddLiverRecipeGroups.reduce((n,g)=>n+g.ideas.length,0)} เมนูดูแลตับและความดัน</p></div><button class="secondary" type="button" data-recipe-close aria-label="ปิดสมุดเมนู">ปิด</button></header><div class="dd-recipe-content"><p class="dd-recipe-intro">พ่อเลือกเมนูที่อยากทานได้เลยนะคะ (เมนูที่มีรูปจะแสดงภาพจำลองหน้ารายการ) ทำรสอ่อน ใช้วัตถุดิบสด ไม่ต้องฝืนกินให้ครบตัวเลขค่ะ</p><p class="dd-recipe-intro"><span class="dd65-mark">ระวัง*</span> แพนกวินมีข้อแนะนำพิเศษสำหรับบางสูตรและเมื่อสั่งที่ร้าน ไม่ได้หมายถึงห้ามทาน ส่วนเมนูไม่มีป้ายก็ยังต้องปรุงรสอ่อนนะคะ (ยังไม่ได้ตรวจวัดโซเดียม)</p><label for="ddRecipeSearch">ค้นหาเมนูหรือวัตถุดิบ</label><input type="search" id="ddRecipeSearch" placeholder="เช่น ปลา เต้าหู้ ข้าวกล้อง" autocomplete="off"><div class="dd-recipe-tabs" role="group" aria-label="เลือกมื้อ">${ddLiverRecipeGroups.map((g,i)=>`<button class="secondary" type="button" data-recipe-tab="${i}" aria-pressed="${i===0}">${g.label} · ${g.ideas.length}</button>`).join('')}</div><p class="dd-recipe-count" data-recipe-count aria-live="polite"></p><div data-recipe-list class="dd-recipe-list"></div><div class="dd-recipe-pagination"><button class="secondary" type="button" data-recipe-prev>ก่อนหน้า</button><span data-recipe-page></span><button class="secondary" type="button" data-recipe-next>ถัดไป</button></div><details class="dd-recipe-safe"><summary>ข้อควรระวังและแหล่งอ้างอิง</summary><p>เป็นไอเดียอาหารทั่วไป ไม่ใช่การรักษาโรคหรือรายการที่ตรวจวัดโซเดียมแล้ว ปรับปริมาณตามความหิว ความอิ่ม และแผนอาหารของแพทย์</p><p>พ่อแพ้กุ้ง: แจ้งร้านทุกครั้ง ระวังน้ำซุป กะปิ กุ้งแห้ง ซอส และการปนเปื้อนจากเครื่องครัว เมนูนี้ไม่มีเนื้อวัว หากแพ้ถั่วหรือนมให้ข้ามเมนูนั้น</p><p>หากมีโรคไตหรือแพทย์จำกัดโปรตีน น้ำ หรือโพแทสเซียม ให้ยึดคำแนะนำแพทย์ก่อน ไม่ใช้เกลือทดแทนที่มีโพแทสเซียมเอง</p><p>อ้างอิง <a href="https://www.nhlbi.nih.gov/health/dash-eating-plan" rel="noopener" target="_blank">DASH (NIH)</a> · <a href="https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition" rel="noopener" target="_blank">NIDDK (NIH)</a> · <a href="https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix" rel="noopener" target="_blank">FDA: ผลไม้กับยา</a></p></details></div>`;
-document.body.append(d);const search=d.querySelector('#ddRecipeSearch'),list=d.querySelector('[data-recipe-list]');function paint(){const all=ddRecipeMatches(group,q),pages=Math.max(1,Math.ceil(all.length/6));page=Math.max(0,Math.min(page,pages-1));list.innerHTML=all.slice(page*6,page*6+6).map(ddRecipeCard).join('')||'<p class="week-note">ไม่พบเมนู ลองค้นหาชื่อวัตถุดิบอื่นนะคะ</p>';d.querySelector('[data-recipe-count]').textContent=(q.trim()?'ผลการค้นหา':'เมนู'+ddLiverRecipeGroups[group].label)+' · '+all.length+' เมนู';d.querySelector('[data-recipe-page]').textContent=(page+1)+' / '+pages;d.querySelector('[data-recipe-prev]').disabled=page===0;d.querySelector('[data-recipe-next]').disabled=page>=pages-1;d.querySelectorAll('[data-recipe-tab]').forEach(b=>b.setAttribute('aria-pressed',String(!q.trim()&&Number(b.dataset.recipeTab)===group)))}
+function ddRecipeOpen(scene,initialQuery=""){if(!scene?.isConnected||document.getElementById('ddRecipeBook'))return;const d=document.createElement('dialog');d.id='ddRecipeBook';d.className='dd-recipe-dialog';d.setAttribute('aria-labelledby','ddRecipeTitle');let group=0,page=0,q=initialQuery;d.innerHTML=`<header class="dd-recipe-head"><div><small>สมุดในห้องครัวของพ่อ</small><h2 id="ddRecipeTitle">วันนี้ทานอะไรดีคะ</h2><p>${ddLiverRecipeGroups.reduce((n,g)=>n+g.ideas.length,0)} เมนูดูแลตับและความดัน</p></div><button class="secondary" type="button" data-recipe-close aria-label="ปิดสมุดเมนู">ปิด</button></header><div class="dd-recipe-content"><p class="dd-recipe-intro">พ่อเลือกเมนูที่อยากทานได้เลยนะคะ (เมนูที่มีรูปจะแสดงภาพจำลองหน้ารายการ) ทำรสอ่อน ใช้วัตถุดิบสด ไม่ต้องฝืนกินให้ครบตัวเลขค่ะ</p><p class="dd-recipe-intro"><span class="dd65-mark">ระวัง*</span> แพนกวินมีข้อแนะนำพิเศษสำหรับบางสูตรและเมื่อสั่งที่ร้าน ไม่ได้หมายถึงห้ามทาน ส่วนเมนูไม่มีป้ายก็ยังต้องปรุงรสอ่อนนะคะ (ยังไม่ได้ตรวจวัดโซเดียม)</p><label for="ddRecipeSearch">ค้นหาเมนูหรือวัตถุดิบ</label><input type="search" id="ddRecipeSearch" placeholder="เช่น ปลา เต้าหู้ ข้าวกล้อง" autocomplete="off"><div class="dd-recipe-tabs" role="group" aria-label="เลือกมื้อ">${ddLiverRecipeGroups.map((g,i)=>`<button class="secondary" type="button" data-recipe-tab="${i}" aria-pressed="${i===0}">${g.label} · ${g.ideas.length}</button>`).join('')}</div><p class="dd-recipe-count" data-recipe-count aria-live="polite"></p><div data-recipe-list class="dd-recipe-list"></div><div class="dd-recipe-pagination"><button class="secondary" type="button" data-recipe-prev>ก่อนหน้า</button><span data-recipe-page></span><button class="secondary" type="button" data-recipe-next>ถัดไป</button></div><details class="dd-recipe-safe"><summary>ข้อควรระวังและแหล่งอ้างอิง</summary><p>เป็นไอเดียอาหารทั่วไป ไม่ใช่การรักษาโรคหรือรายการที่ตรวจวัดโซเดียมแล้ว ปรับปริมาณตามความหิว ความอิ่ม และแผนอาหารของแพทย์</p><p>พ่อแพ้กุ้ง: แจ้งร้านทุกครั้ง ระวังน้ำซุป กะปิ กุ้งแห้ง ซอส และการปนเปื้อนจากเครื่องครัว เมนูนี้ไม่มีเนื้อวัว หากแพ้ถั่วหรือนมให้ข้ามเมนูนั้น</p><p>หากมีโรคไตหรือแพทย์จำกัดโปรตีน น้ำ หรือโพแทสเซียม ให้ยึดคำแนะนำแพทย์ก่อน ไม่ใช้เกลือทดแทนที่มีโพแทสเซียมเอง</p><p>อ้างอิง <a href="https://www.nhlbi.nih.gov/health/dash-eating-plan" rel="noopener" target="_blank">DASH (NIH)</a> · <a href="https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition" rel="noopener" target="_blank">NIDDK (NIH)</a> · <a href="https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix" rel="noopener" target="_blank">FDA: ผลไม้กับยา</a></p></details></div>`;
+document.body.append(d);const search=d.querySelector('#ddRecipeSearch'),list=d.querySelector('[data-recipe-list]');search.value=q;function paint(){const all=ddRecipeMatches(group,q),pages=Math.max(1,Math.ceil(all.length/6));page=Math.max(0,Math.min(page,pages-1));list.innerHTML=all.slice(page*6,page*6+6).map(ddRecipeCard).join('')||'<p class="week-note">ไม่พบเมนู ลองค้นหาชื่อวัตถุดิบอื่นนะคะ</p>';d.querySelector('[data-recipe-count]').textContent=(q.trim()?'ผลการค้นหา':'เมนู'+ddLiverRecipeGroups[group].label)+' · '+all.length+' เมนู';d.querySelector('[data-recipe-page]').textContent=(page+1)+' / '+pages;d.querySelector('[data-recipe-prev]').disabled=page===0;d.querySelector('[data-recipe-next]').disabled=page>=pages-1;d.querySelectorAll('[data-recipe-tab]').forEach(b=>b.setAttribute('aria-pressed',String(!q.trim()&&Number(b.dataset.recipeTab)===group)))}
 search.addEventListener('input',()=>{q=search.value;page=0;paint()});d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!d.contains(b))return;if(b.hasAttribute('data-recipe-close'))d.close();else if(b.hasAttribute('data-recipe-tab')){group=Number(b.dataset.recipeTab);search.value=q='';page=0;paint()}else if(b.hasAttribute('data-recipe-prev')||b.hasAttribute('data-recipe-next')){page+=b.hasAttribute('data-recipe-next')?1:-1;paint();list.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(b.hasAttribute('data-recipe-log')){const [group,i]=b.dataset.recipeLog.split(':').map(Number),r=ddLiverRecipeGroups[group]?.ideas[i],meal=group<4?group:group>=8?3:1;if(!r)return;d.close();selectedMeal=meal;go('food');const add=document.querySelector('.dd-easy-main [data-easy-add="'+meal+'"]');if(add){add.click();const editor=document.querySelector('.dd-easy-main [data-easy-editor="'+meal+'"] input[type="search"]');if(editor){editor.value=r.term;editor.dispatchEvent(new Event('input',{bubbles:true}));editor.focus({preventScroll:true})}}}});d.addEventListener('close',()=>d.remove(),{once:true});paint();try{d.showModal();d.querySelector('[data-recipe-close]').focus({preventScroll:true})}catch(e){d.remove()}}
-function ddRecipeKitchen(scene){if(scene.querySelector('[data-recipe-book]'))return;const b=document.createElement('button');b.type='button';b.className='dd-recipe-object';b.dataset.recipeBook='1';b.setAttribute('aria-label','เปิดสมุดเมนูอาหารบนโต๊ะ');b.title='สมุดเมนูอาหาร';b.onclick=()=>ddRecipeOpen(scene);scene.append(b);const tip=document.createElement('p');tip.className='dd-recipe-hint';tip.textContent='แตะสมุดเมนูบนโต๊ะเพื่อดูเมนูและวิธีทำอาหารค่ะ';scene.parentElement.querySelector('.dd-recipe-hint')?.remove();scene.after(tip)}
+
+// Daily menu board – independent of the original recipe book and health diary.
+const ddDailyMenuPools=[
+ [
+  ['ข้าวต้มหมูสันในใส่เห็ด','ร้านโจ๊ก / ข้าวต้ม','เพิ่มไข่หรือข้าวตามความหิว ไม่เติมเครื่องปรุงเพิ่ม','ข้าวต้มหมูสันในเห็ด'],
+  ['โจ๊กไก่ใส่ไข่','ร้านโจ๊ก','ขอเนื้อไก่ไม่ติดหนัง ไม่เติมเครื่องปรุง','โจ๊กข้าวกล้องไก่ฉีก'],
+  ['ข้าวเหนียวไก่ย่างไม่หนัง + แตงกวา','ตลาด','เลือกไก่ไม่ติดหนังและน้ำจิ้มแต่น้อย',''],
+  ['ข้าวต้มปลาขิง','ร้านข้าวต้ม','เพิ่มเนื้อปลาและข้าวให้อิ่ม ไม่ต้องซดน้ำหมด','ข้าวต้มปลาขิง'],
+  ['ไข่ต้ม + ขนมปัง + นมจืด','ร้านสะดวกซื้อ','เพิ่มผลไม้หรือขนมปังตามความหิว','แซนด์วิชโฮลวีตไข่กับผัก'],
+  ['เครปโฮลวีตไข่เห็ด + นมจืด','ทำเอง / ร้านเครป','ไม่ราดซอสเยอะ เพิ่มอาหารอื่นถ้ายังหิว','เครปโฮลวีตไข่เห็ด'],
+  ['ข้าวต้มไก่ฟักเขียว','ร้านข้าวต้ม / ทำเอง','ขอรสอ่อน เพิ่มเนื้อไก่และข้าวตามความอิ่ม','ข้าวต้มไก่ฟักเขียว'],
+  ['ข้าวสวย + ไข่ต้ม + นมจืด','ร้านสะดวกซื้อ','ถ้าหิวเพิ่มกล้วยหรือข้าวตามความอิ่ม',''],
+  ['แพนเค้กข้าวโอ๊ตกล้วย + ไข่ต้ม','ทำเอง','ไม่ราดน้ำเชื่อม เพิ่มนมจืดได้','แพนเค้กข้าวโอ๊ตกล้วย']
+ ],
+ [
+  ['ข้าวกะเพราไก่ + ไข่ต้ม','อาหารตามสั่ง','ขอน้ำมันน้อย รสอ่อน เพิ่มผัก','กะเพราไก่ผักรวมปรุงอ่อน'],
+  ['ข้าวไก่ผัดขิง + ผัก','ร้านข้าวแกง','เลือกไก่ไม่ติดหนัง ไม่ราดน้ำผัดเยอะ','ข้าวกล้องไก่ผัดขิง'],
+  ['ข้าวราดไข่พะโล้ + ผัดผัก','ร้านข้าวแกง','เลือกไข่ เต้าหู้ และเนื้อไม่ติดมัน ลดน้ำพะโล้',''],
+  ['เกาเหลาน้ำเงี้ยว + ข้าวสวย','ร้านอาหารเหนือ','ขอหมูไม่ติดมัน รสอ่อน ไม่ซดน้ำหมด','ขนมจีนน้ำเงี้ยวหมูรสอ่อน (สูตรบ้าน)','เกาเหลาน้ำเงี้ยว (ไม่ใส่เส้น)'],
+  ['ข้าวมันไก่ไม่หนัง + แตงกวา','ร้านข้าวมันไก่','น้ำจิ้มน้อย เลือกเป็นครั้งคราว',''],
+  ['ข้าวไก่ผัดพริกหวาน','อาหารตามสั่ง','ขอผักเพิ่มและน้ำมันน้อย','ไก่ผัดพริกหวานกับข้าว'],
+  ['สุกี้น้ำไก่ เพิ่มผักและวุ้นเส้น','อาหารตามสั่ง','แยกน้ำจิ้ม เพิ่มเนื้อสัตว์ตามความหิว','สุกี้น้ำไก่ไม่ใส่น้ำจิ้มสำเร็จรูป'],
+  ['ข้าว + ไก่ต้มขมิ้น + ผัก','ร้านข้าวแกง / ทำเอง','รสอ่อน เลือกไก่ไม่ติดหนัง','ไก่ต้มขมิ้นรสอ่อน'],
+  ['ข้าว + แกงแคไก่','ร้านข้าวแกง / ทำเอง','ใช้สูตรไม่ใส่กะปิ รสอ่อน','แกงแคไก่ (ไม่ใส่กะปิ)'],
+  ['ข้าวกล่องไก่ย่าง + ผักหรือผลไม้','ร้านสะดวกซื้อ','เทียบฉลากโซเดียม เลี่ยงน้ำจิ้มเยอะ เพิ่มข้าวหากไม่อิ่ม','']
+ ],
+ [
+  ['ปลากะพงนึ่งซีอิ๊วขิงต้นหอม + ข้าว','ร้านอาหาร / ทำเอง','ขอแยกน้ำราด เพิ่มผัก','ปลากะพงนึ่งซีอิ๊วขิงต้นหอม'],
+  ['ข้าว + ซุปไก่ต้มมันฝรั่ง','ทำเอง / ร้านข้าวแกง','ลอกหนังไก่และช้อนไขมันออก ปรุงรสอ่อน','ซุปไก่ปีกบนต้มมันฝรั่ง'],
+  ['ต้มยำปลากะพงน้ำใส + ข้าว','ร้านอาหาร / ทำเอง','ลดเค็ม ไม่ต้องซดน้ำหมด','ต้มยำปลากะพงน้ำใสปรุงอ่อน'],
+  ['แกงจืดเต้าหู้หมูสับ + ข้าว','ร้านข้าวแกง / ทำเอง','เลือกหมูไม่ติดมัน เติมผักตามชอบ','แกงจืดเต้าหู้หมูสับไม่ติดมัน'],
+  ['ปลากะพงย่างขมิ้นสมุนไพร + ข้าว','ร้านอาหาร / ทำเอง','เพิ่มผักและข้าวตามความอิ่ม','ปลากะพงย่างขมิ้นสมุนไพร'],
+  ['ปลากะพงนึ่งเห็ดหอมสด + ข้าว','ร้านอาหาร / ทำเอง','ลดซอสและเครื่องปรุง เพิ่มผัก','ปลากะพงนึ่งเห็ดหอมสด'],
+  ['ปลากะพงอบมะเขือเทศหอมใหญ่ + ข้าว','ทำเอง','ปรุงรสอ่อน เพิ่มผักตามชอบ','ปลากะพงอบมะเขือเทศหอมใหญ่'],
+  ['ข้าว + ปลาทูย่าง + แตงกวา','ตลาด / ร้านข้าวแกง','เลือกปลาทูไม่เค็ม น้ำพริกแต่น้อย','ข้าวกล้องปลาทูสดย่างกับแตงกวา']
+ ],
+ [
+  ['แก้วมังกรกับฝรั่ง','ตลาด / ร้านผลไม้','ทานผลไม้สด ไม่จิ้มพริกเกลือ','แก้วมังกรกับฝรั่ง'],
+  ['กล้วยสด + น้ำเต้าหู้ไม่หวาน','ตลาด','ของว่างเมื่อหิวระหว่างทำงาน','กล้วยสด'],
+  ['แตงโมสด','ร้านผลไม้','เลือกผลไม้สด ไม่เติมน้ำตาล','แตงโมสด'],
+  ['เครปกล้วยโยเกิร์ต','ร้านเครป / ทำเอง','ไม่ราดนมข้นหรือน้ำเชื่อม','เครปโฮลวีตกล้วยโยเกิร์ต'],
+  ['มะละกอกับกีวี','ร้านผลไม้','เลือกผลไม้สดตามที่หาซื้อได้','มะละกอกับกีวี'],
+  ['เคพกูสเบอร์รีสด','ตลาด / ซูเปอร์มาร์เก็ต','ถ้าหาซื้อไม่ได้เปลี่ยนเป็นฝรั่งได้','เคพกูสเบอร์รีสด'],
+  ['องุ่นสด','ร้านผลไม้','เลือกผลไม้สดเป็นของว่าง','องุ่นสด'],
+  ['เมลอนสด','ร้านผลไม้','เลือกผลไม้ตามฤดูกาล','เมลอนสด']
+ ]
+];
+// Practical extra items. Format: category, meal slots (0 breakfast/1 lunch/2 dinner/3 snack), names.
+// Main meals include a source of carbohydrate and protein, without prescribed portions.
+const ddDailyExtra=[
+ ['market',[0],[
+ 'โจ๊กหมูใส่ไข่','ข้าวเหนียวหมูย่างไม่ติดมัน + แตงกวา','ข้าวต้มไก่ใส่เห็ด','ข้าวต้มปลาใส่เต้าหู้','ข้าวต้มหมูใส่ไข่','เกาเหลาไก่ + ข้าวสวย','ข้าวเหนียวไก่ย่าง + ฝรั่ง','ข้าวสวยกับไข่ตุ๋นและผัก','ข้าวต้มเต้าหู้หมูสับ','ซาลาเปาไส้หมู + นมจืด','ข้าวต้มหมู + ไข่ต้ม']],
+ ['curry',[1,2],[
+ 'ข้าวราดฟักทองผัดไข่ + ไก่ย่าง','ข้าวราดผัดถั่วงอกเต้าหู้ + ไข่ต้ม','ข้าวราดมะเขือยาวผัดหมูสับ','ข้าวราดผัดกะหล่ำปลีไก่','ข้าวราดผัดบวบใส่ไข่ + เต้าหู้','ข้าวราดผัดหน่อไม้ไก่','ข้าวราดถั่วฝักยาวผัดหมู','ข้าวราดผัดผักกาดขาวหมู','ข้าวราดผัดคะน้าไก่','ข้าวราดผัดกะหล่ำดอกเต้าหู้','ข้าวราดผัดเห็ดไก่','ข้าวราดผัดแตงกวาใส่ไข่','ข้าวราดผัดกุยช่ายเต้าหู้','ข้าวราดผัดถั่วลันเตาไก่','ข้าวราดผัดผักบุ้ง + ไข่ตุ๋น','ข้าวราดต้มจับฉ่ายใส่หมูไม่ติดมัน','ข้าว + แกงจืดมะระหมูสับ','ข้าว + แกงจืดฟักหมูสับ','ข้าว + แกงจืดสาหร่ายเต้าหู้','ข้าว + แกงจืดผักกาดขาวไก่สับ','ข้าว + ต้มข่าไก่กะทิน้อย','ข้าว + แกงส้มปลาผักรวม','ข้าว + แกงป่าไก่','ข้าว + ต้มยำปลาไม่ใส่น้ำข้น','ข้าว + ต้มจืดหัวไชเท้าหมู','ข้าว + ต้มขมิ้นปลา','ข้าว + ปลานึ่งขิงและผัก','ข้าว + ปลาทูย่างและผักลวก','ข้าว + ไก่ย่างสมุนไพรและผัก','ข้าว + ลาบหมูไม่ติดมันและผักสด','ข้าว + ลาบไก่และผักสด','ข้าว + น้ำพริกอ่องหมูไม่ติดมันและผัก','ข้าว + แกงขนุนหมูไม่ติดมัน','ข้าว + จอผักกาดหมู','ข้าว + แกงผักหวานใส่ไข่','ข้าว + ใบเหลียงผัดไข่และปลา','ข้าว + เต้าหู้ทรงเครื่องหมูสับ','ข้าว + ปลาผัดขึ้นฉ่าย','ข้าว + ไก่ต้มฟักและผักลวก','ข้าว + ไข่ตุ๋นหมูสับและผัก','ข้าว + ต้มเห็ดไก่','ข้าว + พะโล้เต้าหู้ไข่และกะหล่ำปลี','ข้าว + ผัดผักรวมหมูและฟักทอง','ข้าว + ปลาย่างขมิ้นและผัก']],
+ ['order',[1,2],[
+ 'ข้าวกะเพราหมูไม่ติดมัน + แตงกวา','ข้าวกะเพราเต้าหู้ไข่','ข้าวกะเพราปลาสด','ข้าวไก่กระเทียม + ผัก','ข้าวหมูกระเทียมไม่ติดมัน + แตงกวา','ข้าวเต้าหู้กระเทียม + ผัก','ข้าวผัดไก่ใส่คะน้า','ข้าวผัดไข่ใส่ผักรวม','ข้าวผัดปลาสด','ข้าวหมูผัดขิง','ข้าวไก่ผัดพริกหยวก','ข้าวหมูผัดพริกหยวก','ข้าวไก่ผัดเม็ดมะม่วงหิมพานต์น้ำมันน้อย','ข้าวคะน้าหมูไม่ติดมัน','ข้าวบรอกโคลีผัดไก่','ข้าวเห็ดผัดเต้าหู้','ข้าวไก่ผัดต้นหอม','ข้าวหมูผัดเห็ด','ข้าวไก่ผัดขึ้นฉ่าย','ข้าวไก่ผัดขมิ้น','ข้าวไข่เจียวผักน้ำมันน้อย + แกงจืด','ข้าวไข่ตุ๋นไก่สับ + ผัก','ข้าวหมูแดงเนื้อไม่ติดมัน','ข้าวขาหมูไม่หนังไม่มัน + ผัก','ราดหน้าหมูเพิ่มผัก','ราดหน้าไก่เพิ่มผัก','ผัดซีอิ๊วไก่เพิ่มผัก','ผัดมักกะโรนีไก่ใส่ผัก','สุกี้น้ำหมูเพิ่มผัก','สุกี้แห้งไก่ลดน้ำจิ้ม','ก๋วยเตี๋ยวหมูน้ำใสเพิ่มผัก','ก๋วยเตี๋ยวไก่น้ำใสเพิ่มผัก','บะหมี่น้ำหมูไม่ติดมัน','เกาเหลาหมู + ข้าวสวย','ข้าวยำไก่ย่างไม่หนัง','ข้าวต้มปลากับผักลวก','ข้าวลาบไก่ + ผักสด','ข้าวผัดเต้าหู้ใส่ไข่']],
+ ['convenience',[0,1,2],[
+ 'ข้าวกล่องไก่ย่าง + ไข่ต้ม','ข้าวสวย + อกไก่ปรุงสุก + แตงกวา','ข้าวสวย + ไข่ตุ๋น + ผักพร้อมทาน','ข้าวกล่องกะเพราไก่ + ผักสด','ข้าวสวย + ทูน่าในน้ำแร่ + แตงกวา','แซนด์วิชไข่ + นมจืด + ผลไม้','ข้าวกล่องหมูผัดผัก + ผลไม้','ข้าวสวย + เต้าหู้ปรุงสุก + ไข่ต้ม','โจ๊กสำเร็จรูป + ไข่ต้ม + นมจืด','ข้าวสวย + ปลากระป๋องในซอสมะเขือเทศ + ผัก']],
+ ['convenience',[3],[
+ 'โยเกิร์ตจืด + กล้วย','นมถั่วเหลืองไม่หวาน + ขนมปัง','ถั่วอบไม่เค็ม + แอปเปิล','นมจืด + ข้าวโพดต้ม','ไข่ต้ม + ฝรั่ง','ถั่วแระต้มไม่เค็ม + ส้ม']],
+ ['market',[3],[
+ 'ฝรั่งสด','สาลี่สด','ชมพู่สด','กล้วยน้ำว้าสด','มะละกอสุก','สับปะรดสด','แอปเปิลสด','ข้าวโพดต้ม','ถั่วลิสงต้มไม่เค็ม','มันเทศนึ่ง','ฟักทองนึ่ง','น้ำเต้าหู้ไม่หวาน + ไข่ต้ม','เครปกล้วยไม่ราดนมข้น','เครปไข่ไม่ราดซอสเยอะ','ลูกเดือยต้มไม่หวาน']],
+ ['home',[0],[
+ 'ข้าวต้มปลาทูใส่ขิง','ข้าวสวยกับไข่คนเห็ด + ผัก','ข้าวต้มข้าวกล้องหมูสับ','ข้าวโอ๊ตนมจืดใส่กล้วย + ไข่ต้ม']],
+ ['home',[3],[
+ 'กล้วยอบอบเชย','แอปเปิลกับถั่วลิสงอบไม่เค็ม','มันม่วงนึ่งกับนมจืด','โยเกิร์ตจืดกับฝรั่งสด']]
+];
+
+const ddDailyPhotoTiles={
+ 'โจ๊กหมูใส่ไข่':0,
+ 'ข้าวกะเพราไก่ + ไข่ต้ม':1,
+ 'ข้าวราดฟักทองผัดไข่ + ไก่ย่าง':2,
+ 'ข้าวราดไข่พะโล้ + ผัดผัก':3,
+ 'ข้าวไก่ผัดขิง + ผัก':4,
+ 'ข้าวมันไก่ไม่หนัง + แตงกวา':5,
+ 'สุกี้น้ำไก่ เพิ่มผักและวุ้นเส้น':6,
+ 'แกงจืดเต้าหู้หมูสับ + ข้าว':7,
+ 'ข้าว + ปลาทูย่าง + แตงกวา':8
+};
+
+const ddDailyLabels=['มื้อเช้า','มื้อกลางวัน','มื้อเย็น','ของว่าง'];
+const ddDailyModes=[['auto','ให้หนูเลือกให้'],['curry','ร้านข้าวแกง'],['order','อาหารตามสั่ง'],['home','ทำทานเอง'],['market','ตลาด / ร้านอาหารทั่วไป'],['convenience','ร้านสะดวกซื้อ'],['all','ทุกประเภท']];
+const ddDailyModeLabel=id=>ddDailyModes.find(x=>x[0]===id)?.[1]||'ทุกประเภท';
+const ddDailySafeMode=id=>ddDailyModes.some(m=>m[0]===id)?id:'auto';
+const ddDailyWhereModes=where=>[
+ ...(where.includes('ร้านข้าวแกง')?['curry']:[]),...(where.includes('อาหารตามสั่ง')?['order']:[]),
+ ...(where.includes('ทำเอง')?['home']:[]),...(where.includes('ร้านสะดวกซื้อ')?['convenience']:[]),
+ ...(/ตลาด|ร้านผลไม้|ร้านโจ๊ก|ข้าวต้ม|ร้านข้าวมันไก่|ร้านเครป|ร้านอาหาร|ซูเปอร์มาร์เก็ต/.test(where)?['market']:[])
+];
+const ddDailyRecipeRefs=new Map(ddLiverRecipeGroups.flatMap((g,group)=>g.ideas.map((r,i)=>[r.name,{r,group,i}])));
+const ddDailyCatalog=(()=>{
+ const map=new Map();
+ const add=(name,where,note,recipe,photo,modes,meals)=>{
+  // Keep all original recipes untouched; do not proactively suggest fruit with possible drug interactions.
+  if(dd67MedicineFruit(name))return;
+  const id=name.trim();if(!id)return;
+  const prev=map.get(id);if(prev){prev.modes=[...new Set([...prev.modes,...modes])];prev.meals=[...new Set([...prev.meals,...meals])];if(!prev.recipe&&recipe)prev.recipe=recipe;if(!prev.photo&&photo)prev.photo=photo;return}
+  map.set(id,{id,name,where,note,recipe,photo,modes:[...new Set(modes.length?modes:['market'])],meals:[...new Set(meals)]});
+ };
+ // The 35 existing board suggestions remain first.
+ ddDailyMenuPools.forEach((pool,meal)=>pool.forEach(([name,where,note,recipe,photo=recipe])=>add(name,where,note,recipe,photo,ddDailyWhereModes(where),[meal,...(meal===1?[2]:meal===2?[1]:[])])));
+ const notes={
+  curry:'เลือกกับข้าวที่มีโปรตีนและผัก ขอรสอ่อน ลดน้ำแกงและน้ำราด ทานข้าวให้อิ่มตามความหิว',
+  order:'ขอน้ำมันน้อย รสอ่อน เพิ่มผักและเนื้อสัตว์ตามความหิว ไม่ต้องเติมเครื่องปรุง',
+  market:'เลือกอาหารปรุงสุกใหม่ รสอ่อน น้ำจิ้มแยก ทานตามความหิว',
+  convenience:'อ่านฉลากเทียบโซเดียมและน้ำตาล เลือกอาหารให้ครบและเพิ่มข้าวหรือผลไม้ตามความหิว',
+  home:'ปรุงรสอ่อน เพิ่มผักและโปรตีน ทานข้าวหรือแป้งตามความหิว'
+ };
+ for(const [mode,meals,names] of ddDailyExtra)for(const name of names){let note=notes[mode];if(meals.length===1&&meals[0]===3)note='ของว่างเมื่อหิว เลือกแบบไม่หวานหรือไม่เค็มจัด หากแพ้ส่วนประกอบให้เปลี่ยนเมนู';if(/ขาหมู|หมูแดง|กะทิ|เครื่องปรุง/.test(name))note+=' เลือกเป็นครั้งคราว';add(name,ddDailyModeLabel(mode),note,ddDailyRecipeRefs.has(name)?name:'',ddDailyRecipeRefs.has(name)?name:'',[mode],meals)}
+ for(const [name,{r,group}] of ddDailyRecipeRefs){
+  const meals=group===0?[0]:group===3||group===8?[3]:group===9?(/ไข่|ไก่|ทูน่า|เต้าหู้/.test(name)?[0,3]:[3,0]):group===4?[0,1,3]:[1,2];
+  let modes=['home'];if(group===8)modes.push('market');if(group===3&&/นม|โยเกิร์ต|ถั่ว|ข้าวโพด|มันหวาน/.test(name))modes.push('convenience','market');if(group===0&&/โจ๊ก|ข้าวต้ม|ไข่ต้ม/.test(name))modes.push('market');if(group===4||group===9)modes.push('market');
+  const note=meals.includes(1)&&!meals.includes(3)?'ทานคู่ข้าวหรือแป้งและผักให้พออิ่ม · '+(r.order||'ปรุงรสอ่อน'):r.order||'ทานตามความหิวและความสะดวก';
+  add(name,modes.map(ddDailyModeLabel).join(' / '),note,name,name,modes,meals);
+ }
+ return [...map.values()];
+})();
+const ddDailyById=new Map(ddDailyCatalog.map(x=>[x.id,x]));
+function ddDailyDate(now=new Date()){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));
+ const stamp=Date.UTC(+parts.year,+parts.month-1,+parts.day);
+ return {key:parts.year+'-'+parts.month+'-'+parts.day,day:Math.floor(stamp/86400000),hour:+parts.hour,weekday:new Date(stamp).getUTCDay()};
+}
+function ddDailyPool(day,meal,mode='auto'){
+ const all=ddDailyCatalog.filter(m=>m.meals.includes(meal));
+ let chosen=mode;
+ if(mode==='auto'){
+  const dayOfWeek=new Date(day*86400000).getUTCDay(),weekend=dayOfWeek===0||dayOfWeek===6;
+  chosen=weekend?'home':meal===0?'market':meal===1?(dayOfWeek%2?'curry':'order'):meal===2?'home':'market';
+ }
+ if(chosen==='all')return all;
+ let matches=all.filter(m=>m.modes.includes(chosen));
+ if(!matches.length&&meal!==3)matches=ddDailyCatalog.filter(m=>m.modes.includes(chosen)&&m.meals.some(i=>i===1||i===2));
+ return matches.length?matches:all;
+}
+function ddDailyPick(day,meal,shift=0,mode='auto'){const a=ddDailyPool(day,meal,mode);return a[((day+meal*13+shift)%a.length+a.length)%a.length]}
+const ddDailyDrinks=['Pure Matcha ไม่หวาน','น้ำเปล่า','น้ำอุ่น','นมจืดไขมันต่ำ','น้ำเต้าหู้ไม่หวาน','น้ำแร่ไม่เติมน้ำตาล','ชาเขียวชงอ่อนไม่หวาน','กาแฟดีแคฟไม่หวาน','น้ำโซดาเปล่าไม่หวาน','ชาข้าวบาร์เลย์ไม่หวาน'];
+const ddDailyStateKey='daddy-daily-menu-board-v2';
+const ddDailySeenKey='daddy-daily-menu-seen-v1';
+let ddDailySeenMemory='';
+function ddDailyLoad(date){
+ let v=null;try{v=JSON.parse(localStorage.getItem(ddDailyStateKey)||'null')}catch(e){}
+ if(v?.date!==date.key){
+  let ids=Array(4).fill('');try{const old=JSON.parse(localStorage.getItem('daddy-daily-menu-board-v1')||'null');if(old?.date===date.key&&Array.isArray(old.shifts)&&old.shifts.length===4)ids=ddDailyMenuPools.map((a,i)=>{const shift=Number.isInteger(old.shifts[i])?old.shifts[i]:0;const name=a[((date.day+i*3+shift)%a.length+a.length)%a.length][0];return ddDailyById.has(name)?name:''})}catch(e){}
+  return {date:date.key,modes:Array(4).fill('auto'),ids,drink:0};
+ }
+ return {date:date.key,modes:Array.from({length:4},(_,i)=>ddDailySafeMode(v.modes?.[i])),ids:Array.from({length:4},(_,i)=>ddDailyById.has(v.ids?.[i])?v.ids[i]:''),drink:Number.isInteger(v.drink)&&v.drink>=0&&v.drink<ddDailyDrinks.length?v.drink:0};
+}
+function ddDailySave(v){try{localStorage.setItem(ddDailyStateKey,JSON.stringify(v))}catch(e){}}
+function ddDailySeen(date){if(ddDailySeenMemory===date.key)return true;try{return localStorage.getItem(ddDailySeenKey)===date.key}catch(e){return false}}
+function ddDailyMarkSeen(date){ddDailySeenMemory=date.key;try{localStorage.setItem(ddDailySeenKey,date.key)}catch(e){}}
+function ddDailyPhoto(m){
+ const tile=ddDailyPhotoTiles[m.name];
+ if(Number.isInteger(tile))return '<div class="dd-daily-picture dd-daily-atlas" role="img" aria-label="ภาพประกอบ '+esc(m.name)+'" style="background-position:'+((tile%3)*50)+'% '+(Math.floor(tile/3)*50)+'%"></div>';
+ const src=m.photo?dd65PhotoURL(m.photo):'';
+ if(src)return '<div class="dd-daily-picture"><img loading="lazy" decoding="async" src="'+src+'" alt="ภาพประกอบ '+esc(m.photo)+'"></div>';
+ return '';
+}
+function ddDailyOpen(scene,automatic=false,now=new Date()){
+ if(!scene?.isConnected||document.getElementById('ddDailyBoard')||document.querySelector('dialog[open]'))return false;
+ const d=document.createElement('dialog');d.id='ddDailyBoard';d.className='dd-recipe-dialog dd-daily-dialog';d.setAttribute('aria-labelledby','ddDailyTitle');
+ const date=ddDailyDate(now),state=ddDailyLoad(date);let filter='all',search='',page=0,assignMeal=1;
+ const greeting=automatic?'อรุณสวัสดิ์ค่ะพ่อ วันนี้หนูเตรียมเมนูอร่อยๆ มาให้เลือกด้วยนะคะ':'วันนี้อยากทานอะไรดีคะพ่อ';
+ d.innerHTML='<header class="dd-recipe-head"><div><small>กระดานติดตู้เย็น</small><h2 id="ddDailyTitle">'+greeting+'</h2><p data-daily-date></p></div><button type="button" class="secondary" data-daily-close>'+ (automatic?'ดูภายหลัง':'ปิด') +'</button></header><div class="dd-recipe-content"><p>พ่อเลือกแยกแต่ละมื้อเองได้ หรือให้หนูช่วยเลือกให้ ทานให้อิ่มมีแรงทำงานนะคะ</p><label for="ddDailyAllMode">อยากทานแบบไหนวันนี้</label><select id="ddDailyAllMode" data-daily-allmode></select><div class="dd-daily-grid" data-daily-list></div><section class="dd-daily-extra"><h3>ค้นหาเมนูอื่น · '+ddDailyCatalog.length+' ตัวเลือก</h3><label for="ddDailySearch">ค้นหาชื่อเมนู</label><input type="search" id="ddDailySearch" placeholder="เช่น ผัดขิง ไข่ ปลา"><label for="ddDailyAssign">เลือกไปใส่มื้อไหน</label><select id="ddDailyAssign">'+ddDailyLabels.map((x,i)=>'<option value="'+i+'"'+(i===1?' selected':'')+'>'+x+'</option>').join('')+'</select><div class="dd-recipe-tabs" data-daily-filters></div><p data-daily-count></p><div data-daily-alternatives></div><div class="dd-recipe-pagination"><button type="button" class="secondary" data-daily-prev>ก่อนหน้า</button><span data-daily-page></span><button type="button" class="secondary" data-daily-next>ถัดไป</button></div></section><section class="dd-daily-extra"><h3>เครื่องดื่มที่อยากทาน</h3><label for="ddDailyDrink">เลือกเครื่องดื่มเอง</label><select id="ddDailyDrink"></select><p>ถ้าเลือก Pure Matcha หรือชา/กาแฟ ถ้าดื่มตามปกติได้ เลือกแบบไม่หวาน ไม่เข้มเกินไป ดื่มน้ำเปล่าด้วย หากใจสั่นหรือความดันสูงควรพักและสอบถามแพทย์หรือเภสัชกร ไม่ใช้ชาแทนน้ำเปล่ารับประทานยา</p></section><details><summary>ข้อควรระวัง</summary><p>เป็นไอเดียอาหารทั่วไป ไม่ใช่แผนรักษาโรค ปรับตามข้อจำกัดและอาหารที่แพ้ แจ้งร้านเรื่องอาหารแพ้และการปนเปื้อนก่อนสั่ง รูปที่มีเป็นภาพประกอบจากคลังและภาพจำลองเมนู ไม่ใช่ภาพอาหารจากร้านจริง บางเมนูยังไม่มีรูป</p><p>การเลือกเมนูไม่ใช่การบันทึกว่าทานแล้ว พ่อบันทึกในสมุดสุขภาพได้ตามเดิมเมื่อทานจริงค่ะ</p></details></div>';
+ d.querySelector('[data-daily-date]').textContent=new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',weekday:'long',day:'numeric',month:'long'}).format(now);
+ const options=(items,val)=>items.map(([id,label])=>'<option value="'+esc(id)+'"'+(id===val?' selected':'')+'>'+esc(label)+'</option>').join('');
+ d.querySelector('#ddDailyDrink').innerHTML=options(ddDailyDrinks.map((n,i)=>[String(i),n]),String(state.drink));
+ const pick=i=>ddDailyById.get(state.ids[i])||ddDailyPick(date.day,i,0,state.modes[i]);
+ const setMode=(i,mode)=>{state.modes[i]=ddDailySafeMode(mode);state.ids[i]=''};
+ function mealCard(i){
+  const m=pick(i),pool=ddDailyPool(date.day,i,state.modes[i]),choices=pool.some(x=>x.id===m.id)?pool:[m,...pool];
+  return '<article class="dd-daily-card">'+ddDailyPhoto(m)+'<div><small>'+ddDailyLabels[i]+' · '+esc(m.where)+'</small><h3>'+esc(m.name)+'</h3><p>'+esc(m.note)+'</p><label>ประเภทอาหาร<select data-daily-mode="'+i+'">'+options(ddDailyModes,state.modes[i])+'</select></label><label>เลือกเมนูเอง<select data-daily-pick="'+i+'">'+options(choices.map(x=>[x.id,x.name]),m.id)+'</select></label><div class="dd-daily-actions"><button type="button" class="secondary" data-daily-swap="'+i+'">แนะนำเมนูอื่น</button>'+(ddDailyRecipeRefs.has(m.recipe)?'<button type="button" class="secondary" data-daily-recipe="'+esc(m.recipe)+'">เปิดสูตรเดิม</button>':'')+'</div></div></article>';
+ }
+ function altCard(m){return '<article class="dd-daily-card">'+ddDailyPhoto(m)+'<div><small>'+esc(m.where)+'</small><h3>'+esc(m.name)+'</h3><p>'+esc(m.note)+'</p><div class="dd-daily-actions"><button type="button" class="secondary" data-daily-assign="'+esc(m.id)+'">เลือกเมนูนี้</button>'+(ddDailyRecipeRefs.has(m.recipe)?'<button type="button" class="secondary" data-daily-recipe="'+esc(m.recipe)+'">เปิดสูตรเดิม</button>':'')+'</div></div></article>'}
+ function paintMeals(){
+  const same=state.modes.every(x=>x===state.modes[0]);
+  d.querySelector('[data-daily-allmode]').innerHTML=options(same?ddDailyModes:[['mixed','แยกตามแต่ละมื้อ'],...ddDailyModes],same?state.modes[0]:'mixed');
+  d.querySelector('[data-daily-list]').innerHTML=ddDailyLabels.map((_,i)=>mealCard(i)).join('');
+ }
+ function paintList(){
+  d.querySelector('[data-daily-filters]').innerHTML=ddDailyModes.filter(([id])=>id!=='auto').map(([id,title])=>'<button type="button" class="secondary" data-daily-filter="'+esc(id)+'" aria-pressed="'+(id===filter)+'">'+title+'</button>').join('');
+  const items=ddDailyCatalog.filter(m=>(filter==='all'||m.modes.includes(filter))&&(!search||m.name.toLocaleLowerCase('th').includes(search)));
+  const pages=Math.max(1,Math.ceil(items.length/12));page=Math.max(0,Math.min(page,pages-1));
+  d.querySelector('[data-daily-count]').textContent=items.length+' เมนู';
+  d.querySelector('[data-daily-alternatives]').innerHTML=items.slice(page*12,page*12+12).map(altCard).join('')||'<p>ไม่พบเมนู ลองคำค้นอื่นนะคะ</p>';
+  d.querySelector('[data-daily-page]').textContent=(page+1)+' / '+pages;
+  d.querySelector('[data-daily-prev]').disabled=page===0;d.querySelector('[data-daily-next]').disabled=page>=pages-1;
+ }
+ function update(){ddDailySave(state);paintMeals()}
+ d.addEventListener('change',e=>{
+  const el=e.target;if(el.hasAttribute('data-daily-allmode')&&el.value!=='mixed'){for(let i=0;i<4;i++)setMode(i,el.value);update()}
+  else if(el.hasAttribute('data-daily-mode')){setMode(+el.dataset.dailyMode,el.value);update()}
+  else if(el.hasAttribute('data-daily-pick')){const i=+el.dataset.dailyPick;if(ddDailyById.has(el.value)){state.ids[i]=el.value;update()}}
+  else if(el.id==='ddDailyAssign')assignMeal=Number(el.value);
+  else if(el.id==='ddDailyDrink'){state.drink=Number(el.value);ddDailySave(state)}
+ });
+ d.querySelector('#ddDailySearch').addEventListener('input',e=>{search=e.target.value.trim().toLocaleLowerCase('th');page=0;paintList()});
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!d.contains(b))return;
+  if(b.hasAttribute('data-daily-close'))d.close();
+  else if(b.hasAttribute('data-daily-swap')){const i=+b.dataset.dailySwap,p=ddDailyPool(date.day,i,state.modes[i]),at=p.findIndex(m=>m.id===pick(i).id);state.ids[i]=p[(at+1)%p.length].id;update();d.querySelector('[data-daily-swap="'+i+'"]')?.focus({preventScroll:true})}
+  else if(b.hasAttribute('data-daily-filter')){filter=b.dataset.dailyFilter;page=0;paintList()}
+  else if(b.hasAttribute('data-daily-prev')||b.hasAttribute('data-daily-next')){page+=b.hasAttribute('data-daily-next')?1:-1;paintList()}
+  else if(b.hasAttribute('data-daily-assign')){const m=ddDailyById.get(b.dataset.dailyAssign);if(m){state.ids[assignMeal]=m.id;state.modes[assignMeal]='all';update();d.querySelector('[data-daily-list]').scrollIntoView({block:'start',behavior:'smooth'})}}
+  else if(b.hasAttribute('data-daily-recipe')){const name=b.dataset.dailyRecipe;d.close();ddRecipeOpen(scene,name)}
+ });
+ d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);paintMeals();paintList();try{d.showModal();ddDailyMarkSeen(date);return true}catch(e){d.remove();return false}
+}
+function ddDailyMorningCheck(now=new Date()){
+ const date=ddDailyDate(now);
+ if(date.hour<5||date.hour>=12||ddDailySeen(date)||document.hidden||document.body.hasAttribute('data-dd-locked'))return false;
+ if(tab!=='home'&&!(tab==='bear'&&['map','living','kitchen'].includes(dd55bRoom)&&!dd57Panel))return false;
+ if(document.querySelector('dialog[open],#dd106Overlay,#specialPresentation,#ddwelcome,#dd-personal-tank-view,#dd-personal-tank-story,[aria-modal="true"]:not([hidden])'))return false;
+ if(document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))return false;
+ const scene=document.querySelector('#view');return ddDailyOpen(scene,true,now);
+}
+function ddDailySchedule(){setTimeout(()=>ddDailyMorningCheck(),4500);setInterval(()=>ddDailyMorningCheck(),8000);window.addEventListener('dd-entry-ready',()=>setTimeout(()=>ddDailyMorningCheck(),4500));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>ddDailyMorningCheck(),2500)})}
+ddDailySchedule();
+
+function ddDailyKitchen(scene){
+ if(scene.querySelector('[data-daily-board]'))return;
+ const b=document.createElement('button');b.type='button';b.className='dd-daily-board-object';b.dataset.dailyBoard='1';b.setAttribute('aria-label','กระดานเมนูวันนี้บนตู้เย็น');b.title='วันนี้ทานอะไรดี';b.onclick=()=>ddDailyOpen(scene);scene.append(b);
+}
+
+function ddRecipeKitchen(scene){ddDailyKitchen(scene);if(scene.querySelector('[data-recipe-book]'))return;const b=document.createElement('button');b.type='button';b.className='dd-recipe-object';b.dataset.recipeBook='1';b.setAttribute('aria-label','เปิดสมุดเมนูอาหารบนโต๊ะ');b.title='สมุดเมนูอาหาร';b.onclick=()=>ddRecipeOpen(scene);scene.append(b);const tip=document.createElement('p');tip.className='dd-recipe-hint';tip.textContent='แตะกระดานบนตู้เย็นเพื่อดูเมนูวันนี้ หรือสมุดบนโต๊ะเพื่อดูสูตรอาหารค่ะ';scene.parentElement.querySelector('.dd-recipe-hint')?.remove();scene.after(tip)}
 
 // Companion update: no extra health data leaves this device.
 const bearRewards=[ [0,'เริ่มต้น','ชุดคริสต์มาส'],[3,'เพื่อนคู่ใจ','แก้วคู่'],[7,'สายดูแลตัวเอง','ผ้าพันคอฟ้า'],[14,'สายแฟชั่น','หมวกใหม่'],[21,'คนเก่ง','ตุ๊กตา'],[30,'บ้านแสนสุข','บ้านใหม่'],[45,'นักเดินทาง','ฉากตั้งแคมป์'],[60,'สายสุขภาพ','ชุดกีฬา'],[90,'คนพิเศษ','แสงเหนือ'],[100,'ในตำนาน','ของขวัญลับ'] ];
@@ -838,10 +1081,10 @@ function ddOceanMapRevealed(day=dd14Today()){return day>='2026-12-25'}
 function ddOceanMapArt(day=dd14Today()){return ddOceanMapRevealed(day)?'ocean-map.webp':'travel-meadow.webp'}
 function ddOceanUnlock(){const p=dd14Store();if(p.oceanVisitUnlocked)return true;if(dd14Today()<'2026-12-25')return false;ddOceanEnsurePersonal(p);p.oceanVisitUnlocked=true;p.oceanAnimals=[...ddOceanMembers(p),0,0];p.oceanLastRoll=dd14Today();return dd14Save(p)}
 function ddOceanIsLarge(id){return [8,10,20,21,22,23,54].includes(id)}
-function ddOceanGardenEels(){return [16,79,80]}
+function ddOceanGardenEels(){return [16,80,81]}
 function ddOceanIsGardenEel(id){return ddOceanGardenEels().includes(id)}
-function ddOceanArt(id){return 'ocean-fish-'+(ddOceanIsGardenEel(id)?16:id)+'.webp'}
-function ddOceanTint(img,id){if(id===79||id===80)img.dataset.eelColor=String(id);return img}
+function ddOceanArt(id){return 'ocean-fish-'+id+'.webp'}
+function ddOceanTint(img,id){if(id===80||id===81)img.dataset.eelColor=String(id);return img}
 function ddOceanIsCrawler(id){return ddOceanIsGardenEel(id)||[9,17,18,19,36,37,46,47,48,49,50,51,52,53,56,57,59,60,62,63,64,65,66,67,68,70,71,72,73,74,78].includes(id)}
 // Aquarium exhibits are display-only copies of discovered species, never withdrawals.
 // Keep the personal inventory independent of the collection and Christmas unlock.
@@ -901,8 +1144,8 @@ function ddOceanMotion(id){
  if(ddOceanIsGardenEel(id))return 'burrow';
  if(ddJellyIs(id))return 'jelly';
  if([4,38,69].includes(id))return 'hover';
- if([62,67].includes(id))return 'fixed';
- if([63,64,65].includes(id))return 'creep';
+ if([62,66,67].includes(id))return 'fixed';
+ if([19,36,63,64,65,68,70].includes(id))return 'creep';
  if([9,37,56,57,58,59,60,61].includes(id))return 'squid';
  if(ddOceanIsCrawler(id))return 'bottom';
  return 'fish';
@@ -992,7 +1235,7 @@ const ddOceanPublicLarge=[10,8,21,22,20,23,54];
 const ddSpiralLevels=[
  {name:'แสงจากผิวน้ำ',art:'ocean-spiral-1.webp',residents:[0,1,2,11,12,13,14,15,32,33,42,44],next:[7,38,12,26],feet:[[23,78],[12,68],[8,49]],bench:[92,74],window:[20,10,74,43],line:'พ่อคะ เราค่อยๆ เดินลงตามทางวนกันนะคะ'},
  {name:'กลางมหาสมุทร',art:'ocean-spiral-2.webp',residents:[1,7,6,2,11,30,31,32,33,39,40,43],next:[8,42,12,24],feet:[[26,78],[12,67],[15,52]],bench:[92,76],window:[24,10,72,48],line:'ข้างล่างน้ำเริ่มเป็นสีน้ำเงินเข้มแล้วค่ะพ่อ'},
- {name:'สวนปะการัง',art:'ocean-spiral-3.webp',residents:[16,79,80,18,50,19,51,17,46,52,53,48,49,4,9,36,38,62,63,67,58,73],next:[4,40,10,23],feet:[[30,78],[15,69],[9,61]],bench:[91,75],window:[30,10,66,46],line:'มองตามซอกหินสิคะ มีเพื่อนตัวเล็กๆ เต็มเลย'}
+ {name:'สวนปะการัง',art:'ocean-spiral-3.webp',residents:[16,79,80,81,18,50,19,51,17,46,52,53,48,49,4,9,36,38,62,63,67,58,73],next:[4,40,10,23],feet:[[30,78],[15,69],[9,61]],bench:[91,75],window:[30,10,66,46],line:'มองตามซอกหินสิคะ มีเพื่อนตัวเล็กๆ เต็มเลย'}
 ];
 function ddOceanGroup(id){
  if(ddOceanIsGardenEel(id))return 'สวนปลาไหล';
@@ -1419,7 +1662,7 @@ function ddOceanOpen(){
    const id=currentBig,elapsed=Math.max(0,Date.now()-bigStartedAt),remaining=bigDuration-elapsed;
    if(remaining<=0){currentBig=null;scheduleBig(layer,zoom,1000);return}
    layer.querySelector('.ocean-large')?.remove();
-   const spec=ddOceanSpecies()[id],im=pic('ocean-fish-'+id+'.webp','ocean-large',spec[0]);
+   const spec=ddOceanSpecies()[id],im=ddOceanTint(pic(ddOceanArt(id),'ocean-large',spec[0]),id);
    const depth=layer.dataset.depth,largeY=id===54?9:depth==='0'?16:depth==='2'?10:zoom?21:28;
    im.style.setProperty('--large-size',(id===54?(zoom?22:19):(zoom?spec[3]:spec[3]*.78))+'%');im.style.setProperty('--large-y',largeY+'%');
    im.style.animationDuration=bigDuration+'ms';im.style.animationDelay=-elapsed+'ms';layer.prepend(im);
@@ -1457,10 +1700,10 @@ function ddOceanOpen(){
     }
     return
    }
-   const b=button(s[0],'',()=>{if(zoom)notice(s[0]+' · '+s[1])},'ocean-fish');b.append(pic('ocean-fish-'+id+'.webp','',s[0]));if(!zoom){b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.disabled=true}
+   const b=button(s[0],'',()=>{if(zoom)notice(s[0]+' · '+s[1])},'ocean-fish');b.append(ddOceanTint(pic(ddOceanArt(id),'',s[0]),id));if(!zoom){b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.disabled=true}
    const drift=bottom?1:float?12:large?7:5;const travel=100*Math.max(0,end-start)/size;
    for(const [k,v] of Object.entries({x:start+'%',y:y+'%',size:size+'%',travel:travel+'%',period:period+'s',delay:(-phase*period)+'s',drift:drift+'px',face:1}))b.style.setProperty('--'+k,v);
-   if(ddJellyIs(id))b.classList.add('ocean-jelly-preview');if(ddOceanMotion(id)==='hover'){b.classList.add('ocean-hover');b.style.setProperty('--x',(col*cell+cell*.52-size/2)+'%');b.style.setProperty('--y',Math.min(73,y+12)+'%')}if(ddOceanMotion(id)==='fixed')b.classList.add('ocean-fixed');if(ddOceanMotion(id)==='creep'){b.classList.add('ocean-creep');b.style.setProperty('--x',(col*cell+cell*.5-size/2)+'%');b.style.setProperty('--travel',(100*Math.min(1.1,Math.max(0,cell/2-size/2-2))/size)+'%');b.style.setProperty('--period','110s');b.style.setProperty('--delay',(-phase*110)+'s')}if(bottom){b.classList.add('ocean-crawler');b.style.setProperty('--y',(76+(col%2)*6)+'%');b.style.setProperty('--drift','0px')}if(ddOceanMotion(id)==='burrow'){b.classList.add('ocean-burrow');b.style.setProperty('--x',(col*cell+cell*.5)+'%');b.style.setProperty('--y',(94-(col%2)*3)+'%');b.style.setProperty('--period',(9+i%3)+'s');b.style.setProperty('--delay',(-phase*(9+i%3))+'s');b.style.setProperty('--travel','0%')}
+   if(ddJellyIs(id))b.classList.add('ocean-jelly-preview');if(ddOceanMotion(id)==='hover'){b.classList.add('ocean-hover');b.style.setProperty('--x',(col*cell+cell*.52-size/2)+'%');b.style.setProperty('--y',Math.min(73,y+12)+'%')}if(ddOceanMotion(id)==='fixed')b.classList.add('ocean-fixed');if(ddOceanMotion(id)==='creep'){b.classList.add('ocean-creep');b.style.setProperty('--x',(col*cell+cell*.5-size/2)+'%');b.style.setProperty('--travel',(100*Math.min(1.1,Math.max(0,cell/2-size/2-2))/size)+'%');b.style.setProperty('--period','110s');b.style.setProperty('--delay',(-phase*110)+'s')}if(bottom){b.classList.add('ocean-crawler');b.style.setProperty('--y',((['fixed','creep'].includes(ddOceanMotion(id))?94:76)+(col%2)*2)+'%');b.style.setProperty('--drift','0px')}if(ddOceanMotion(id)==='burrow'){b.classList.add('ocean-burrow');b.style.setProperty('--x',(col*cell+cell*.5)+'%');b.style.setProperty('--y',(94-(col%2)*3)+'%');b.style.setProperty('--period',(9+i%3)+'s');b.style.setProperty('--delay',(-phase*(9+i%3))+'s');b.style.setProperty('--travel','0%')}
    layer.append(b);
   });return pages;
  }
@@ -1537,7 +1780,7 @@ function ddOceanOpen(){
   function populate(key){
    const layer=el('div',zoom?'jelly-water-layer':'jelly-window-layer jelly-tank-'+key);frame.append(layer);
    const {plan}=ddJellyPlan(groups[key],key,zoom);plan.forEach(f=>{
-    const b=el('span','jelly-drift');const img=pic('ocean-fish-'+f.id+'.webp','jelly-pulse',ddOceanSpecies()[f.id][0]);b.append(img);
+    const b=el('span','jelly-drift');const img=ddOceanTint(pic(ddOceanArt(f.id),'jelly-pulse',ddOceanSpecies()[f.id][0]),f.id);b.append(img);
     for(const [k,v] of Object.entries({x:f.x+'%',y:f.y+'%',size:f.size+'%',height:f.height+'%',depth:f.depth,opacity:f.opacity,period:f.period+'s',phase:f.phase+'s',pulse:f.pulse+'s',pulsephase:f.pulsePhase+'s',dx:(f.drift*9)+'%'}))b.style.setProperty('--'+k,v);
     layer.append(b);drifters.push({node:b,f,key})
    })
@@ -1644,7 +1887,7 @@ const dd60Energy=['วันนี้พ่อทำดีที่สุดแ�
 function dd695Dialogue(scene){const siblings=Array.from(scene.parentElement?.children||[]).filter(e=>e.classList.contains('dd695-dialogue'));let b=siblings[0];siblings.slice(1).forEach(e=>e.remove());if(!b){b=document.createElement('div');b.className='dd695-dialogue';b.setAttribute('role','status');b.setAttribute('aria-live','polite');scene.after(b)}return b}
 function dd61Cloud(scene,message,who='kid',bpOnly=false){if(scene?.dataset.room==='pond'&&scene.parentElement?.querySelector('#dd142-fishing'))return;if(scene?.id==='dd58-garden'&&(dd60BP||dd58Phase!=='idle')&&!bpOnly)return;if(!scene?.isConnected||!message||who!=='kid'||scene.classList.contains('dd98-crossing')||scene.classList.contains('dd-autokid-away')||scene.classList.contains('sleep')||scene.classList.contains('exit')||/กอด|หอมแก้ม|จับมือ|ซบไหล่/.test(message))return;const b=dd695Dialogue(scene);if(b.dataset.message===message&&b.querySelector('.dd695-speaker'))return;b.dataset.message=message;b.replaceChildren();const speaker=document.createElement('span');speaker.className='dd695-speaker';speaker.textContent=':';const avatar=document.createElement('img');avatar.className='dd102-avatar';avatar.src=bpOnly&&scene.id==='dd58-garden'?(dd103Avatars[dd58Phase==='result'?dd58Result:'wait']||dd103Avatars.wait):dd102Avatar();avatar.alt='ลูกสาว';speaker.prepend(avatar);const line=document.createElement('span');line.textContent=message;b.append(speaker,line);}
 function dd60Say(scene,room,who='kid',visit=false,automatic=false){if(room==='garden'&&(dd60BP||dd58Phase!=='idle'))return;if(who!=='kid'||!scene?.isConnected||scene.classList.contains('dd-autokid-away')||dd63Current?.scene!==scene||!dd63Current.showing())return;const general=["วันนี้ไม่ได้คุยกันเลย คิดถึงหนูไหมคะ", "วันนี้พ่อเป็นยังไงบ้างคะ เล่าให้หนูฟังหน่อย", "พ่อเหนื่อยไหมคะ วันนี้เป็นยังไงบ้าง", "วันนี้พ่อยิ้มบ้างหรือยังคะ", "หนูแวะมาหาค่ะ กลัวพ่อเหงา", "ไม่ได้มานั่งเล่นด้วยกันตั้งนานเลยนะคะ", "วันนี้มีใครใจดีกับพ่อบ้างไหมคะ", "พ่อมีความสุข หนูก็มีความสุขแล้วค่ะ", "อยากให้พ่ออยู่กับหนูไปนาน ๆ นะคะ", "วันนี้ขอให้โลกใจดีกับพ่อหน่อยนะคะ", "วันนี้ทานอะไรอร่อย ๆ บ้างคะ", "อย่ามัวแต่ทำงานจนลืมดูแลตัวเองนะพ่อ", "พ่อมีเรื่องอะไรอยากเล่าให้หนูฟังไหมคะ", "พ่อไม่ต้องเก่งทุกวันก็ได้นะคะ", "อยากให้พ่อมีความสุขเยอะ ๆ เลยค่ะ", "พ่อดูแลตัวเองดี ๆ นะคะ หนูเป็นห่วง"], tease=["วันนี้สาวหมวยทักพ่อมาหรือยังคะ", "แหม วันนี้อารมณ์ดีจัง สาวหมวยให้กำลังใจมาเหรอคะ", "ขยันออกกำลังกายแบบนี้ จะไปอวดสาวหมวยใช่ไหมคะ", "ยิ้มหวานขนาดนี้ คุยกับสาวหมวยมาแน่ ๆ เลย", "วันนี้แต่งหล่อจะไปเจอใครน้าาา"];const mood=profile().dd55Night?.[bangkokDay()]?.mood;const encouragement={garden:['ขอให้วันนี้พ่อมีเรื่องให้ยิ้มเยอะ ๆ นะคะ','ค่อย ๆ ทำทีละเรื่องนะพ่อ หนูเป็นกำลังใจให้ค่ะ'],living:['พักบ้างนะคะพ่อ ไม่ต้องทำทุกอย่างให้เสร็จวันนี้ก็ได้','ขอให้เวลาพักของพ่อเต็มไปด้วยความสบายใจนะคะ'],kitchen:['พ่อดูแลตัวเองด้วยการทานอาหารดี ๆ หนูดีใจนะคะ','ขอให้มื้อนี้เติมพลังให้พ่อนะคะ'],flowers:['ขอให้เรื่องดี ๆ ค่อย ๆ เติบโตเหมือนดอกไม้ของเรานะคะ','พักใจสักนิดนะพ่อ วันนี้ทำได้ดีแล้วค่ะ'],pond:['ค่อย ๆ ใช้ชีวิตในจังหวะที่พ่อสบายใจนะคะ','ขอให้พ่อมีช่วงเวลาสงบ ๆ แบบนี้บ่อย ๆ ค่ะ'],gym:['ออกกำลังเท่าที่ไหวก็เก่งแล้วค่ะพ่อ','หนูเป็นกำลังใจให้พ่อดูแลตัวเองในทุก ๆ วันนะคะ'],bed:['วันนี้พ่อทำดีที่สุดแล้วค่ะ พักได้แล้วนะคะ','พรุ่งนี้ค่อยเริ่มใหม่ ขอให้คืนนี้หลับสบายค่ะ']};let a=(Math.random()<.35?[...dd60Energy,...(encouragement[room]||[])]:[...general,...(dd60Lines[room]||[])]).filter(x=>!/กอด|หอมแก้ม|จับมือ|ซบไหล่|สาวหมวย/.test(x));if(['garden','living','kitchen','gym'].includes(room)&&!['sad','hurt','worried','lonely','anxious'].includes(mood)&&Math.random()<.05)a=tease;let saved={};try{saved=JSON.parse(localStorage.getItem('dd98-dialogue-last')||'{}')||{}}catch(e){}const pool=a.filter(x=>x!==dd60Last&&x!==saved[room]);dd60Last=(pool.length?pool:a)[Math.floor(Math.random()*(pool.length||a.length))];saved[room]=dd60Last;try{localStorage.setItem('dd98-dialogue-last',JSON.stringify(saved))}catch(e){}dd61Cloud(scene,dd60Last);}
-function dd60Room(room){const img=room==='kitchen'?'kitchen-recipe-cozy.webp':room==='flowers'?'garden-tea-cozy.webp':room==='pond'?'pond-cozy146.webp':room==='gym'?'gym.webp':'';let bg=img?`<img class="dd55b-bg" src="${img}" alt="${dd60Rooms[room]}">`:(window.DaddyWorld?.dd60Scene?.(room,dwState())||'');return `<section class="panel"><h2>${dd60Rooms[room]}</h2><div class="dd55b-scene dd60-room" id="dd60-room" data-room="${room}">${bg}${img?dd55bActor('dad',room==='flowers'?'garden132-dad-idle.webp':dd55bArt.bear,room==='pond'?38:room==='kitchen'?56:room==='flowers'?25:32,room==='pond'?59:room==='flowers'?64:94,room==='pond'?14:room==='kitchen'?18:room==='flowers'?13:22,room==='pond'?28:room==='kitchen'?33:room==='flowers'?26:35)+dd55bActor('kid',room==='flowers'?'garden132-kid-idle.webp':dd55bArt.peng,room==='pond'?49:room==='kitchen'?36:room==='flowers'?53:62,room==='pond'?59:room==='flowers'?57:93,room==='pond'?9:room==='kitchen'?13:room==='flowers'?9:14,room==='pond'?19:room==='kitchen'?23:room==='flowers'?19:24):''}</div></section>`}
+function dd60Room(room){const img=room==='kitchen'?'kitchen-daily-menu-board.png':room==='flowers'?'garden-tea-cozy.webp':room==='pond'?'pond-cozy146.webp':room==='gym'?'gym.webp':'';let bg=img?`<img class="dd55b-bg" src="${img}" alt="${dd60Rooms[room]}">`:(window.DaddyWorld?.dd60Scene?.(room,dwState())||'');return `<section class="panel"><h2>${dd60Rooms[room]}</h2><div class="dd55b-scene dd60-room" id="dd60-room" data-room="${room}">${bg}${img?dd55bActor('dad',room==='flowers'?'garden132-dad-idle.webp':dd55bArt.bear,room==='pond'?38:room==='kitchen'?56:room==='flowers'?25:32,room==='pond'?59:room==='flowers'?64:94,room==='pond'?14:room==='kitchen'?18:room==='flowers'?13:22,room==='pond'?28:room==='kitchen'?33:room==='flowers'?26:35)+dd55bActor('kid',room==='flowers'?'garden132-kid-idle.webp':dd55bArt.peng,room==='pond'?49:room==='kitchen'?36:room==='flowers'?53:62,room==='pond'?59:room==='flowers'?57:93,room==='pond'?9:room==='kitchen'?13:room==='flowers'?9:14,room==='pond'?19:room==='kitchen'?23:room==='flowers'?19:24):''}</div></section>`}
 function dd60Owned(room){const w=dwState(),catalog=window.DaddyWorld?.gifts||[];return catalog.filter(g=>w.owned.includes(g.id)&&g.type!=='place'&&!g.id.startsWith('outfit-dd56-')&&(g.place===(room==='living'?'home':room)||room==='kitchen'&&g.id==='wear-0'||room==='pond'&&['aquarium','seaaquarium'].includes(g.place)||room==='bed'&&/หมอน/.test(g.name)))}
 function dd60Pos(g,r){let n=g.name;if(r==='kitchen')return /กระทะ|หม้อ|เตา/.test(n)?[61,45]:/ไข่|จาน|ผลไม้|แก้ว/.test(n)?[85,64]:[49,46];if(r==='bed')return /หมอน|ผ้าห่ม|ตุ๊กตา/.test(n)?[33,44]:[13,49];if(r==='living')return /หมอน/.test(n)?[56,50]:/หนังสือ|ตุ๊กตา/.test(n)?[8,36]:[58,70];if(r==='pond')return ['aquarium','seaaquarium'].includes(g.place)?[82+homeHash(g.id)%11,33+homeHash(g.id+'y')%4]:[37+homeHash(g.id)%39,74+homeHash(g.id+'y')%14];if(r==='flowers')return [18+homeHash(g.id)%65,70];return [55+homeHash(g.id)%25,63]}
 function dd60Placed(){const w=dwState();return w.dd60Placed??={}}
