@@ -42,7 +42,7 @@ function ask(){
 if(b&&d){b.onclick=()=>{d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));paint();if(!d.hidden)ask()};const h=get('ddStatusHistory');if(h)h.onclick=()=>{d.hidden=true;b.setAttribute('aria-expanded','false');go('history')};}
 if('serviceWorker' in navigator){
  navigator.serviceWorker.addEventListener('message',e=>{
-  const m=e.data;if(m?.type!=='DD_OFFLINE_STATUS'||m.version!=='V78')return;
+  const m=e.data;if(m?.type!=='DD_OFFLINE_STATUS'||m.version!=='V79')return;
   if(e.source&&navigator.serviceWorker.controller&&e.source!==navigator.serviceWorker.controller)return;
   total=Math.max(0,Number(m.total)||0);available=Math.max(0,Math.min(total,Number(m.available)||0));
   ready=!!m.core;full=ready&&!!m.complete&&total>0&&available===total;received=true;failed=false;paint();
