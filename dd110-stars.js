@@ -195,7 +195,7 @@ function openTelescopeGift(refresh){
    const img=el('img','dd115-smallart');img.src='v112-telescope.png';img.alt='กล้องดูดาว';
    scene.append(img,el('h2','dd115-title','กล้องดูดาวทำอะไรได้บ้าง?'));
    const list=el('ul','dd115-feature-list');
-   const features=[['🔭','ค้นหากลุ่มดาวจริง','มี 20 กลุ่มให้ค้นหาและสะสม'],['✨','เชื่อมดาวทีละดวง','แตะหรือลากตามดาวที่ส่องแสง ค้นพบได้วันละ 1 กลุ่ม'],['📖','รับการ์ดกลุ่มดาว','อ่านเหตุผลที่เลือกดาวนั้นและข้อความห่วงใย เปิดอ่านย้อนหลังได้'],['🌌','ชมกลุ่มดาวบนท้องฟ้า','เลือกกลุ่มดาวที่ค้นพบแล้วกลับมาแสดงบนฟ้าได้']];
+   const features=[['🔭','ค้นหากลุ่มดาวจริง','มี 20 กลุ่มให้ค้นหาและสะสม'],['✨','เชื่อมดาวทีละดวง','แตะหรือลากตามดาวที่ส่องแสง ค้นพบได้วันละ 1 กลุ่ม'],['📖','สะสมการ์ดกลุ่มดาว','เปิดดูกลุ่มดาวและการ์ดที่สะสมไว้ย้อนหลังได้ทุกเมื่อ'],['🌌','ชมกลุ่มดาวบนท้องฟ้า','เลือกกลุ่มดาวที่ค้นพบแล้วกลับมาแสดงบนฟ้าได้']];
    for(const [symbol,title,subtitle] of features){const li=el('li');const span=el('span','',symbol);span.setAttribute('aria-hidden','true');const copy=el('div');copy.append(el('strong','',title),el('small','',subtitle));li.append(span,copy);list.append(li)}
    scene.append(list,el('p','dd115-hint','รับกล้องแล้วแตะกล้องข้างม้านั่งได้ทุกเมื่อ'));
    const feedback=el('p','dd115-error');feedback.setAttribute('role','status');scene.append(feedback);
