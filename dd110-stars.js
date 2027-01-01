@@ -6,7 +6,6 @@ const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric
 function clock(date=new Date()){const p=Object.fromEntries(fmt.formatToParts(date).map(x=>[x.type,x.value]));return {day:p.year+'-'+p.month+'-'+p.day,hour:+p.hour}}
 function dateLabel(day){const d=new Date(day+'T12:00:00+07:00');return isNaN(d)?day:new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'numeric'}).format(d)}
 const events=[
- ['2027-01-02','2027-01-02','คืนเปิดสมุดดาว','คืนพิเศษในโลกของพ่อ'],
  ['2027-01-03','2027-01-04','ควอดแรนติดส์','Quadrantids'],
  ['2027-04-22','2027-04-23','ไลริดส์','Lyrids'],
  ['2027-05-05','2027-05-06','อีตาอควอริดส์','Eta Aquariids'],
@@ -77,6 +76,10 @@ function reward(g,kind,day,note=''){const history=g.history||(g.history=[]);cons
 function eventNow(now=new Date()){const {day,hour}=clock(now);if(day<START)return null;const prev=clock(new Date(now.getTime()-86400000)).day;
  return events.find(e=>(hour>=19&&day>=e[0]&&day<=e[1])||(hour<5&&prev>=e[0]&&prev<=e[1]))||null;
 }
+function openingNightActive(now=new Date()){const {day,hour}=clock(now);return (day==='2027-01-02'&&hour>=19)||(day==='2027-01-03'&&hour<5)}
+const GIFT_KEY='dd115-telescope-gift-v1';
+function giftClaimed(){try{return localStorage.getItem(GIFT_KEY)==='yes'}catch(_){return false}}
+function claimGift(){try{localStorage.setItem(GIFT_KEY,'yes');return true}catch(_){return false}}
 function upcoming(now=new Date()){const {day}=clock(now);return events.find(e=>e[1]>=day)||null}
 function el(tag,cls='',txt=''){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
 function btn(txt,fn,cls=''){const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b}
@@ -89,6 +92,32 @@ function draw(canvas,shape,steps=Infinity,numbered=false){const g=canvas.getCont
  g.shadowBlur=0;
 }
 const styles=`
+#dd115-gift-story{box-sizing:border-box;width:min(100% - 22px,540px);max-height:93vh;max-height:93dvh;overflow:auto;margin:auto;padding:0;border:1px solid #e4c68499;border-radius:24px;background:#10243c;color:#edf5ff;font-family:inherit;box-shadow:0 18px 55px #001226b0;text-align:center}
+#dd115-gift-story::backdrop{background:#061221cf;backdrop-filter:blur(5px)}
+#dd115-gift-story *{box-sizing:border-box}
+#dd115-gift-story .dd115-scene{min-height:min(640px,81dvh);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 17px 20px;background:linear-gradient(180deg,#071a3455,#071a34ec 67%),url('v90-stargazing.webp') center top/cover no-repeat;position:relative;overflow:hidden}
+#dd115-gift-story .dd115-close{position:absolute;right:10px;top:10px;border:1px solid #d4dce18c;border-radius:50%;background:#152e48bb;color:#edf6ff;width:42px;height:42px;font-size:19px;display:grid;place-content:center;z-index:2}
+#dd115-gift-story .dd115-title{font-size:clamp(23px,6vw,32px);line-height:1.3;color:#ffedc1;font-weight:700;margin:8px 0 9px;max-width:440px}
+#dd115-gift-story .dd115-copy{font-size:16px;line-height:1.75;color:#e3f2ff;margin:8px 0 15px;max-width:420px}
+#dd115-gift-story .dd115-art{display:block;position:relative;width:min(100%,280px);height:min(33dvh,270px);margin:7px 0 12px;object-fit:contain;filter:drop-shadow(0 5px 14px #f6cf7c2f)}
+#dd115-gift-story button.dd115-art{background:transparent;border:0;padding:0;cursor:pointer;animation:dd115-glow 2.8s ease-in-out infinite}
+#dd115-gift-story .dd115-art img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#dd115-gift-story .dd115-action{margin:9px 0 0;min-height:46px;padding:10px 22px;border:1px solid #ffedbd;border-radius:14px;background:#f4dfa7;color:#183149;font:inherit;font-weight:700;cursor:pointer}
+#dd115-gift-story .dd115-hint{color:#f7e8c3;font-size:13px;margin:5px 0;line-height:1.5}
+#dd115-gift-story .dd115-progress{display:flex;gap:7px;margin:15px 0 0;justify-content:center}
+#dd115-gift-story .dd115-progress i{display:block;width:7px;height:7px;border-radius:50%;background:#b7ccde5e}
+#dd115-gift-story .dd115-progress i.dd115-current{background:#ffdc8e;box-shadow:0 0 8px #ffdc8e9c}
+#dd115-gift-story .dd115-feature-list{width:100%;max-width:420px;margin:9px 0;padding:0;text-align:left;list-style:none}
+#dd115-gift-story .dd115-feature-list li{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #92b4cd3a;padding:11px 3px;color:#eff6ff;font-size:15px;line-height:1.5}
+#dd115-gift-story .dd115-feature-list li strong{color:#ffe2a1;display:block}
+#dd115-gift-story .dd115-feature-list li small{font-size:13px;color:#c9deeb;display:block;margin-top:2px}
+#dd115-gift-story .dd115-smallart{width:92px;height:100px;object-fit:contain;margin-bottom:3px}
+#dd115-gift-story .dd115-error{font-size:13px;color:#ffe4b4}
+#dd115-gift-story button:focus-visible{outline:2px solid #ffe2a1;outline-offset:3px}
+@keyframes dd115-glow{50%{filter:drop-shadow(0 7px 17px #f7cc74a0);transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){#dd115-gift-story button.dd115-art{animation:none}}
+#dd90-star-view .dd112-telescope-hot.dd115-unopened img{object-fit:contain;object-position:center bottom;padding:22% 8% 0;filter:drop-shadow(0 1px 7px #ffe2a177)}
+
 #dd110-star-book{box-sizing:border-box;width:min(100% - 20px,600px);max-height:90vh;max-height:90dvh;padding:0;border:1px solid #547395;border-radius:22px;background:#122a42;color:#ecf6ff;box-shadow:0 16px 66px #020b19a0;overflow:auto;font-family:inherit;line-height:1.5}
 #dd110-star-book::backdrop{background:#061221b8;backdrop-filter:blur(4px)}#dd110-star-book *{box-sizing:border-box}
 #dd110-star-book .dd110-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#122a42;padding:16px 17px 10px;border-bottom:1px solid #41617c}
@@ -148,6 +177,36 @@ const styles=`
 @media(prefers-reduced-motion:reduce){.dd110-meteor{animation:none;opacity:.75}}
 `;
 const css=el('style');css.textContent=styles;document.head.append(css);
+function openTelescopeGift(refresh){
+ if(giftClaimed()||document.getElementById('dd115-gift-story'))return;
+ const gift=el('dialog');gift.id='dd115-gift-story';gift.setAttribute('aria-label','ของขวัญกล้องดูดาว');
+ const scene=el('section','dd115-scene');gift.append(scene);document.body.append(gift);
+ let slide=0;
+ function progress(){const p=el('div','dd115-progress');p.setAttribute('aria-hidden','true');for(let i=0;i<3;i++)p.append(el('i',i===slide?'dd115-current':''));return p}
+ const next=()=>{slide=Math.min(2,slide+1);render()};
+ function art(path,label,onClick){const b=btn('',onClick,'dd115-art');b.setAttribute('aria-label',label);const im=el('img');im.src=path;im.alt='';b.append(im);return b}
+ function render(){
+  scene.replaceChildren();const close=btn('×',()=>gift.close(),'dd115-close');close.setAttribute('aria-label','ปิดเรื่องราวของขวัญ');scene.append(close);
+  if(slide===0){
+   scene.append(el('h2','dd115-title','วันนี้หนูมีของขวัญให้พ่อค่ะ'),el('p','dd115-copy','มีสิ่งเล็ก ๆ ที่อยากให้พ่อใช้เวลานั่งพักและเพลิดเพลินกับท้องฟ้าในแต่ละวัน'),art('v115-telescope-gift.png','เปิดกล่องของขวัญ',next),el('p','dd115-hint','แตะกล่องของขวัญเพื่อเปิด'));
+  }else if(slide===1){
+   scene.append(el('h2','dd115-title','กล้องดูดาวของพ่อ'),art('v112-telescope.png','แตะกล้องเพื่อดูวิธีใช้งาน',next),el('p','dd115-copy','หนูเตรียมกล้องดูดาวไว้ให้พ่อ เผื่อวันไหนที่อยากนั่งพักสบาย ๆ พ่อจะได้ค่อย ๆ มองหากลุ่มดาวใหม่ ๆ ในท้องฟ้า ไม่ต้องรีบค่ะ'),el('p','dd115-hint','แตะกล้องดูดาวเพื่อดูว่าทำอะไรได้บ้าง'));
+  }else{
+   const img=el('img','dd115-smallart');img.src='v112-telescope.png';img.alt='กล้องดูดาว';
+   scene.append(img,el('h2','dd115-title','กล้องดูดาวทำอะไรได้บ้าง?'));
+   const list=el('ul','dd115-feature-list');
+   const features=[['🔭','ค้นหากลุ่มดาวจริง','มี 20 กลุ่มให้ค้นหาและสะสม'],['✨','เชื่อมดาวทีละดวง','แตะหรือลากตามดาวที่ส่องแสง ค้นพบได้วันละ 1 กลุ่ม'],['📖','รับการ์ดกลุ่มดาว','อ่านเหตุผลที่เลือกดาวนั้นและข้อความห่วงใย เปิดอ่านย้อนหลังได้'],['🌌','ชมกลุ่มดาวบนท้องฟ้า','เลือกกลุ่มดาวที่ค้นพบแล้วกลับมาแสดงบนฟ้าได้']];
+   for(const [symbol,title,subtitle] of features){const li=el('li');const span=el('span','',symbol);span.setAttribute('aria-hidden','true');const copy=el('div');copy.append(el('strong','',title),el('small','',subtitle));li.append(span,copy);list.append(li)}
+   scene.append(list,el('p','dd115-hint','รับกล้องแล้วแตะกล้องข้างม้านั่งได้ทุกเมื่อ'));
+   const feedback=el('p','dd115-error');feedback.setAttribute('role','status');scene.append(feedback);
+   scene.append(btn('รับกล้องดูดาว',()=>{if(claimGift()){refresh?.();gift.close()}else feedback.textContent='ยังบันทึกไม่ได้ กรุณาลองอีกครั้ง หรือเปิดสมุดดาวจากตะเกียง'},'dd115-action'));
+  }
+  scene.append(progress());gift.scrollTop=0;
+ }
+ gift.addEventListener('close',()=>{gift.remove();refresh?.()},{once:true});
+ render();try{gift.showModal()}catch(_){gift.remove()}
+}
+
 function openBook(initial,refresh){if(document.getElementById('dd110-star-book'))return;
  const dialog=el('dialog');dialog.id='dd110-star-book';dialog.setAttribute('aria-label','สมุดดวงดาวของพ่อ');
  const head=el('div','dd110-top');head.append(el('h2','','สมุดดวงดาวของพ่อ'),btn('ปิด ✕',()=>dialog.close()));
@@ -262,22 +321,27 @@ window.dd110MountStars=(frame,foot,dialog,message)=>{
  const selected=el('canvas','dd110-skyshape'),selectedName=el('div','dd110-skyname');selected.setAttribute('aria-hidden','true');frame.append(selected,selectedName);
  const hotspot=(cls,label,action)=>{const b=btn('',action,'dd112-hotspot '+cls);b.setAttribute('aria-label',label);b.title=label;frame.append(b);return b};
  const wish=hotspot('dd112-lantern-hot','ตะเกียงข้างม้านั่ง: สมุดความตั้งใจ',()=>openBook('goals',refresh));
- const sky=hotspot('dd112-sky-hot','ท้องฟ้า: ค้นหากลุ่มดาว',()=>openBook('sky',refresh));
- const scope=hotspot('dd112-telescope-hot','กล้องดูดาว: ค้นหากลุ่มดาวและการ์ด',()=>openBook('sky',refresh));
- const scopeArt=el('img');scopeArt.src='v112-telescope.png';scopeArt.alt='';scopeArt.addEventListener('error',()=>{scope.hidden=true});scope.append(scopeArt);
+ const visitSky=()=>{if(giftClaimed())openBook('sky',refresh);else openTelescopeGift(refresh)};
+ const sky=hotspot('dd112-sky-hot','ท้องฟ้า: ค้นหากลุ่มดาว',visitSky);
+ const scope=hotspot('dd112-telescope-hot','กล่องของขวัญสำหรับพ่อ',visitSky);
+ const scopeArt=el('img');scopeArt.alt='';scopeArt.addEventListener('error',()=>{scope.hidden=true});scope.append(scopeArt);
  const calendar=hotspot('dd112-calendar-hot','ตะเกียงบนราวไม้ด้านซ้าย: คืนฝนดาวตก',()=>openBook('calendar',refresh));
  const auroraToggle=foot.querySelector?.('.dd104-aurora-toggle');
  if(auroraToggle){auroraToggle.hidden=true;auroraToggle.style.display='none';hotspot('dd112-aurora-hot','ตะเกียงบนราวไม้ด้านขวา: สลับแสงเหนือ',()=>auroraToggle.click())}
- group.append(notice,el('p','dd112-entry-hint','แตะกล้องดูดาว · ตะเกียงพื้น: ความตั้งใจ · ตะเกียงซ้าย: คืนดาวตก'+(auroraToggle?' · ตะเกียงขวา: แสงเหนือ':'')));foot.append(group);
- let last=0,lastEvent='',lastSelection='';
+ const hint=el('p','dd112-entry-hint');group.append(notice,hint);foot.append(group);
+ let last=0,lastEvent='',lastSelection='',lastClaimed=null;
  function refresh(){const r=load(),day=clock().day,active=eventNow(),next=upcoming();const pending=r.goals.filter(g=>!g.archived&&g.status!=='done'&&!(g.history||[]).some(h=>h.kind==='review'&&h.day===day)).length;
-  wish.setAttribute('aria-label','ตะเกียงข้างม้านั่ง: ความตั้งใจ · ดาวกำลังใจ '+stars(r)+' ดวง');scope.setAttribute('aria-label','กล้องดูดาว: สะสมกลุ่มดาว '+r.found.length+'/'+shapes.length);
+  wish.setAttribute('aria-label','ตะเกียงข้างม้านั่ง: ความตั้งใจ · ดาวกำลังใจ '+stars(r)+' ดวง');
+  const claimed=giftClaimed();
+  if(lastClaimed!==claimed){lastClaimed=claimed;scope.hidden=false;scope.classList.toggle('dd115-unopened',!claimed);scopeArt.src=claimed?'v112-telescope.png':'v115-telescope-gift.png';scope.title=claimed?'กล้องดูดาว':'กล่องของขวัญ';}
+  scope.setAttribute('aria-label',claimed?'กล้องดูดาว: สะสมกลุ่มดาว '+r.found.length+'/'+shapes.length:'กล่องของขวัญสำหรับพ่อ');
+  hint.textContent=(claimed?'แตะกล้องดูดาว':'มีของขวัญรอพ่ออยู่ข้างม้านั่งค่ะ แตะเพื่อเปิด')+' · ตะเกียงพื้น: ความตั้งใจ · ตะเกียงซ้าย: คืนดาวตก'+(auroraToggle?' · ตะเกียงขวา: แสงเหนือ':'');
   notice.textContent='⭐ '+stars(r)+' ดวง · กลุ่มดาว '+r.found.length+'/'+shapes.length+' · '+(active?'🌠 คืน'+active[2]:next?'คืนดาวตกถัดไป '+dateLabel(next[0]):'คืนนี้มาชมดาวด้วยกันนะคะ')+(pending?' · มี '+pending+' เรื่องให้หนูคอยไถ่ถาม':'');
   if(active&&lastEvent!==active[0]){message.textContent='คืนนี้มีดาวตกค่ะพ่อ ฝากความตั้งใจไว้กับดวงดาวด้วยกันนะคะ';lastEvent=active[0]}
   const s=shapes.find(x=>x[0]===r.selected&&r.found.includes(x[0]));selected.hidden=!s;selectedName.hidden=!s;if(s&&lastSelection!==s[0]){draw(selected,s);selectedName.textContent=s[1]}lastSelection=s?s[0]:'';
  }
  function fall(){const node=btn('',()=>openBook('goals',refresh),'dd110-meteor');node.setAttribute('aria-label','ฝากความตั้งใจไว้กับดาวตก');node.tabIndex=-1;node.style.setProperty('--x',(18+Math.random()*74)+'%');node.style.setProperty('--y',(4+Math.random()*58)+'%');meteor.append(node);setTimeout(()=>node.remove(),1900)}
- const tick=()=>{refresh();const active=eventNow(),now=Date.now(),interval=active?3300:38000;if(now-last>interval){last=now;fall();if(active&&Math.random()<.45)setTimeout(()=>{if(dialog.open)fall()},520)}};
- refresh();last=Date.now();if(eventNow())fall();const timer=setInterval(tick,1000);dialog.addEventListener('close',()=>clearInterval(timer),{once:true});
+ const tick=()=>{refresh();const active=eventNow()||openingNightActive(),now=Date.now(),interval=active?3300:38000;if(now-last>interval){last=now;fall();if(active&&Math.random()<.45)setTimeout(()=>{if(dialog.open)fall()},520)}};
+ refresh();last=Date.now();if(eventNow()||openingNightActive())fall();const timer=setInterval(tick,1000);dialog.addEventListener('close',()=>clearInterval(timer),{once:true});
 };
 })();
